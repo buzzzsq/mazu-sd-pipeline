@@ -1,0 +1,3473 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/mazu-scidata-schema/schema.json",
+  "title": "Mazu Historical Text Entity-Relation Dataset JSON Schema",
+  "description": "Machine-validatable JSON Schema for a FAIR-oriented Mazu historical text entity-relation dataset package. 覆盖三层标识体系：mention 层（mention_id）、单卷 canonical 层（canonical_id）与跨卷统一层（entities_unified_id）。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "metadata",
+    "data_persistence",
+    "quality_control",
+    "id_rules",
+    "data_package"
+  ],
+  "properties": {
+    "metadata": {
+      "$ref": "#/$defs/metadata"
+    },
+    "data_persistence": {
+      "$ref": "#/$defs/dataPersistence"
+    },
+    "quality_control": {
+      "$ref": "#/$defs/qualityControl"
+    },
+    "id_rules": {
+      "$ref": "#/$defs/idRules"
+    },
+    "ontology_export_notes": {
+      "$ref": "#/$defs/ontologyExportNotes"
+    },
+    "ontology_mapping": {
+      "$ref": "#/$defs/ontologyMapping"
+    },
+    "schema_extensions": {
+      "$ref": "#/$defs/schemaExtensions"
+    },
+    "data_package": {
+      "$ref": "#/$defs/dataPackage"
+    }
+  },
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nullableString": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "probability": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "dateTime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "uriOrNull": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri"
+    },
+    "uriString": {
+      "type": "string",
+      "format": "uri"
+    },
+    "emailString": {
+      "type": "string",
+      "format": "email"
+    },
+    "orcidOrNull": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{4}-\\d{4}-\\d{4}-\\d{3}[\\dX]$"
+    },
+    "openLicense": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "uri"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "enum": [
+            "CC BY 4.0",
+            "CC0 1.0",
+            "ODC-By 1.0",
+            "Other"
+          ]
+        },
+        "uri": {
+          "$ref": "#/$defs/uriString"
+        }
+      }
+    },
+    "creator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "orcid",
+        "affiliation"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "orcid": {
+          "$ref": "#/$defs/orcidOrNull"
+        },
+        "affiliation": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "role": {
+          "$ref": "#/$defs/nullableString"
+        }
+      }
+    },
+    "contact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "email"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "email": {
+          "$ref": "#/$defs/emailString"
+        },
+        "affiliation": {
+          "$ref": "#/$defs/nullableString"
+        }
+      }
+    },
+    "changelogEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "date",
+        "summary"
+      ],
+      "properties": {
+        "version": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "date": {
+          "$ref": "#/$defs/date"
+        },
+        "summary": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_title",
+        "schema_version",
+        "schema_uri",
+        "schema_doi",
+        "creation_date",
+        "last_updated_date",
+        "creators",
+        "contact",
+        "license",
+        "copyright_disclaimer",
+        "version_changelog",
+        "citation_info",
+        "annotation_guide_uri",
+        "normalization_rules_summary"
+      ],
+      "properties": {
+        "schema_title": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "schema_version": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "schema_uri": {
+          "$ref": "#/$defs/uriString"
+        },
+        "schema_doi": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "creation_date": {
+          "$ref": "#/$defs/date"
+        },
+        "last_updated_date": {
+          "$ref": "#/$defs/date"
+        },
+        "creators": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/creator"
+          }
+        },
+        "contact": {
+          "$ref": "#/$defs/contact"
+        },
+        "license": {
+          "$ref": "#/$defs/openLicense"
+        },
+        "copyright_disclaimer": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "version_changelog": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/changelogEntry"
+          }
+        },
+        "citation_info": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "annotation_guide_uri": {
+          "$ref": "#/$defs/uriString"
+        },
+        "normalization_rules_summary": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "dataPersistence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository_name",
+        "repository_policy_compliance",
+        "dataset_doi",
+        "access_mode",
+        "distribution_formats",
+        "download_url"
+      ],
+      "properties": {
+        "repository_name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "repository_policy_compliance": {
+          "type": "boolean"
+        },
+        "dataset_doi": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "access_mode": {
+          "type": "string",
+          "enum": [
+            "public",
+            "controlled",
+            "restricted"
+          ]
+        },
+        "distribution_formats": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "enum": [
+              "JSON",
+              "JSONL",
+              "CSV",
+              "JSON-LD",
+              "RDF",
+              "TSV",
+              "Parquet",
+              "Other"
+            ]
+          }
+        },
+        "download_url": {
+          "$ref": "#/$defs/uriOrNull"
+        },
+        "repository_url": {
+          "$ref": "#/$defs/uriOrNull"
+        },
+        "access_notes": {
+          "$ref": "#/$defs/nullableString"
+        }
+      }
+    },
+    "iaaPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "entity_iaa_metric",
+        "relation_iaa_metric",
+        "entity_iaa_threshold",
+        "relation_iaa_threshold",
+        "note"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "entity_iaa_metric": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "relation_iaa_metric": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "entity_iaa_threshold": {
+          "$ref": "#/$defs/probability"
+        },
+        "relation_iaa_threshold": {
+          "$ref": "#/$defs/probability"
+        },
+        "note": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "qualityControl": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "technical_validation_summary",
+        "iaa_policy",
+        "review_workflow",
+        "normalization_pipeline",
+        "error_correction_mechanism"
+      ],
+      "properties": {
+        "technical_validation_summary": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "iaa_policy": {
+          "$ref": "#/$defs/iaaPolicy"
+        },
+        "review_workflow": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "normalization_pipeline": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "error_correction_mechanism": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "release_feedback_channel": {
+          "$ref": "#/$defs/nullableString"
+        }
+      }
+    },
+    "idRules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dataset_prefix",
+        "collection_prefix_required",
+        "source_id_format",
+        "mention_id_format",
+        "canonical_id_format",
+        "link_id_format",
+        "relation_id_format",
+        "canonical_id_allocation_rule"
+      ],
+      "properties": {
+        "dataset_prefix": {
+          "type": "string",
+          "pattern": "^[A-Z0-9]+$"
+        },
+        "collection_prefix_required": {
+          "type": "boolean"
+        },
+        "source_id_format": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "mention_id_format": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "canonical_id_format": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "link_id_format": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "relation_id_format": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "canonical_id_allocation_rule": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "source_id_example": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "mention_id_example": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "canonical_id_example": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "link_id_example": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "relation_id_example": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "cross_volume_group_id_format": {
+          "$ref": "#/$defs/nonEmptyString",
+          "description": "XV_实体类型前缀_五位序号；同一跨卷消歧分组内的全部单卷实体共用一个取值。"
+        },
+        "cross_volume_group_id_example": {
+          "$ref": "#/$defs/nullableString",
+          "description": "XV_CD_00001。"
+        },
+        "entities_unified_id_format": {
+          "$ref": "#/$defs/nonEmptyString",
+          "description": "UM_实体类型前缀_五位序号；前缀取自 CP/CD/CL/CE/CT/CA/TM/CH/CC/CO，与 entity_type 一一对应。"
+        },
+        "entities_unified_id_example": {
+          "$ref": "#/$defs/nullableString",
+          "description": "UM_CD_00001（Deity，天后聖母）。"
+        }
+      }
+    },
+    "ontologyExportNotes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "json_level_rule",
+        "owl_rdf_rule",
+        "scope_note"
+      ],
+      "properties": {
+        "json_level_rule": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "owl_rdf_rule": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "scope_note": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "ontologyMappingItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "local_term",
+        "external_term",
+        "namespace"
+      ],
+      "properties": {
+        "local_term": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "external_term": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "namespace": {
+          "$ref": "#/$defs/uriString"
+        },
+        "note": {
+          "$ref": "#/$defs/nullableString"
+        }
+      }
+    },
+    "ontologyMapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entity_mappings",
+        "relation_mappings"
+      ],
+      "properties": {
+        "entity_mappings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ontologyMappingItem"
+          }
+        },
+        "relation_mappings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ontologyMappingItem"
+          }
+        }
+      }
+    },
+    "schemaExtensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "extension_prefix_rule",
+        "null_handling_rule"
+      ],
+      "properties": {
+        "extension_prefix_rule": {
+          "type": "string",
+          "const": "Custom extension fields must begin with x_."
+        },
+        "null_handling_rule": {
+          "type": "string",
+          "const": "Unknown, unconfirmed, not-yet-processed, or inapplicable values must be encoded as null. Empty strings are not permitted as null substitutes."
+        }
+      }
+    },
+    "languageCode": {
+      "type": "string",
+      "enum": [
+        "zh",
+        "en",
+        "lzh",
+        "other"
+      ]
+    },
+    "scriptType": {
+      "type": "string",
+      "enum": [
+        "Traditional_Chinese",
+        "Simplified_Chinese",
+        "Mixed",
+        "Other"
+      ]
+    },
+    "validationStatus": {
+      "type": "string",
+      "enum": [
+        "machine_only",
+        "machine_checked",
+        "human_validated",
+        "disambiguated"
+      ],
+      "description": "校验状态。machine_only＝仅机器抽取；machine_checked＝经机器复核；human_validated＝经人工校验；disambiguated＝该规范实体在消歧阶段被合并或拆分。",
+      "description_en": "Validation status: machine_only (machine extraction only); machine_checked (machine reviewed); human_validated (human validated); disambiguated (the canonical entity was merged or split during disambiguation)."
+    },
+    "extractionMethod": {
+      "type": "string",
+      "enum": [
+        "LLM",
+        "Rule",
+        "LLM_Rule_Hybrid",
+        "Manual"
+      ]
+    },
+    "entityType": {
+      "type": "string",
+      "enum": [
+        "Person",
+        "Deity",
+        "Location",
+        "Event",
+        "Time",
+        "Artifact",
+        "Temple",
+        "HonorificTitle",
+        "Concept",
+        "Organization"
+      ]
+    },
+    "sourceType": {
+      "type": "string",
+      "enum": [
+        "Archive_Record",
+        "Inscription_Text",
+        "Gazetteer_Text",
+        "Plaque_Couplet_Text",
+        "Chronicle_Text",
+        "Painting_Record",
+        "Sutra_Text",
+        "Poem_Text",
+        "Essay_Text",
+        "Other"
+      ]
+    },
+    "relationPredicate": {
+      "type": "string",
+      "enum": [
+        "Occurred_At",
+        "Occurred_On",
+        "Located_In",
+        "Precedes",
+        "Participated_In",
+        "Affiliated_With",
+        "Based_In",
+        "Authored_By",
+        "Commissioned_By",
+        "Sponsored_By",
+        "Awarded_To",
+        "Issued_By",
+        "Dedicated_To",
+        "Venerated_In",
+        "Enshrined_At",
+        "Split_From",
+        "Accompanied_By",
+        "Has_Divine_Function",
+        "Recorded_In",
+        "Depicts",
+        "Has_Function",
+        "Passed_Through",
+        "Apotheosized_As"
+      ]
+    },
+    "sourceId": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]+_[A-Za-z0-9]+_[^_]+_[^_]+$",
+      "description": "Global source identifier in the form DATASETPREFIX_COLLECTIONPREFIX_VOLUME_ENTRYNO."
+    },
+    "mentionId": {
+      "type": "string",
+      "pattern": "^EM_[A-Z0-9]+_[A-Za-z0-9]+_[^_]+_[^_]+_[0-9]{4,}$"
+    },
+    "canonicalId": {
+      "type": "string",
+      "pattern": "^(CP|CD|CL|CE|CT|CA|TM|CH|CC|CO)_[A-Z0-9]+_[0-9]+$"
+    },
+    "linkId": {
+      "type": "string",
+      "pattern": "^LK_[A-Z0-9]+_[A-Za-z0-9]+_[^_]+_[^_]+_[0-9]{4,}$"
+    },
+    "relationId": {
+      "type": "string",
+      "pattern": "^R_[A-Z0-9]+_[A-Za-z0-9]+_[^_]+_[^_]+_[0-9]{4,}$"
+    },
+    "creatorId": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "validatorId": {
+      "$ref": "#/$defs/nullableString"
+    },
+    "auditableRecord": {
+      "type": "object",
+      "properties": {
+        "created_at": {
+          "$ref": "#/$defs/date"
+        },
+        "updated_at": {
+          "$ref": "#/$defs/date"
+        },
+        "creator_id": {
+          "$ref": "#/$defs/creatorId"
+        },
+        "validator_id": {
+          "$ref": "#/$defs/validatorId"
+        },
+        "validation_status": {
+          "$ref": "#/$defs/validationStatus"
+        },
+        "note": {
+          "$ref": "#/$defs/nullableString"
+        }
+      },
+      "required": [
+        "created_at",
+        "creator_id",
+        "validation_status"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "validation_status": {
+                "const": "machine_only"
+              }
+            },
+            "required": [
+              "validation_status"
+            ]
+          },
+          "then": {}
+        },
+        {
+          "if": {
+            "properties": {
+              "validation_status": {
+                "enum": [
+                  "machine_checked",
+                  "human_validated"
+                ]
+              }
+            },
+            "required": [
+              "validation_status"
+            ]
+          },
+          "then": {
+            "required": [
+              "validator_id"
+            ]
+          }
+        }
+      ]
+    },
+    "extractedRecord": {
+      "type": "object",
+      "properties": {
+        "extraction_method": {
+          "$ref": "#/$defs/extractionMethod"
+        },
+        "extraction_tool": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "extraction_tool_version": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "required": [
+        "extraction_method",
+        "extraction_tool",
+        "extraction_tool_version"
+      ]
+    },
+    "qualifiers": {
+      "type": "object",
+      "properties": {
+        "route_order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "role": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "certainty": {
+          "$ref": "#/$defs/probability"
+        },
+        "temporal_scope": {
+          "$ref": "#/$defs/nullableString"
+        }
+      },
+      "patternProperties": {
+        "^x_": true
+      },
+      "additionalProperties": false
+    },
+    "sourceRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x_": {}
+      },
+      "required": [
+        "source_id",
+        "collection_name",
+        "volume_name",
+        "entry_no",
+        "source_type",
+        "transcribed_text",
+        "created_at",
+        "creator_id",
+        "validation_status"
+      ],
+      "properties": {
+        "collection_name": {
+          "$ref": "#/$defs/nonEmptyString",
+          "description": "数据集合名。",
+          "description_en": "Name of the collection to which the source document belongs."
+        },
+        "created_at": {
+          "$ref": "#/$defs/date",
+          "description": "记录创建日期（YYYY-MM-DD）。",
+          "description_en": "Date on which the record was created (YYYY-MM-DD)."
+        },
+        "creator_id": {
+          "$ref": "#/$defs/creatorId",
+          "description": "创建者标识。",
+          "description_en": "Identifier of the agent that created the record."
+        },
+        "editorial_note": {
+          "$ref": "#/$defs/nullableString",
+          "description": "校记（编者注）；公开版置空。",
+          "description_en": "Editorial note (annotator’s comment); set to null in the public release."
+        },
+        "entry_no": {
+          "$ref": "#/$defs/nonEmptyString",
+          "description": "该文献在卷内的四位篇序。",
+          "description_en": "Four-digit entry number of the document within its volume."
+        },
+        "image_uri": {
+          "$ref": "#/$defs/uriOrNull",
+          "description": "文献扫描图像的 URI。",
+          "description_en": "URI of the scanned image of the source document."
+        },
+        "language": {
+          "$ref": "#/$defs/languageCode",
+          "default": "zh",
+          "description": "文献语言。",
+          "description_en": "Language of the source document."
+        },
+        "normalized_text": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "由转录文本派生的规范化文本；公开版置空。",
+          "description_en": "Normalized text derived from transcribed_text. Normalization preserves original text separately and may include variant-character normalization, punctuation normalization, and limited orthographic harmonization as specified in the annotation guide."
+        },
+        "note": {
+          "$ref": "#/$defs/nullableString",
+          "description": "备注。",
+          "description_en": "Free-text note."
+        },
+        "page_end": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "原书结束页。",
+          "description_en": "End page in the printed source."
+        },
+        "page_id": {
+          "$ref": "#/$defs/nullableString",
+          "description": "该记录所在原书的篇级页码范围（起止页的原文表述）。",
+          "description_en": "Page range of the record in the printed source (entry-level, as stated in the source)."
+        },
+        "page_start": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "原书起始页。",
+          "description_en": "Start page in the printed source."
+        },
+        "rights_statement": {
+          "$ref": "#/$defs/nullableString",
+          "description": "权利声明。",
+          "description_en": "Rights statement for the source document."
+        },
+        "script_type": {
+          "$ref": "#/$defs/scriptType",
+          "default": "Traditional_Chinese",
+          "description": "文字类型（如汉字）。",
+          "description_en": "Script type of the source document (e.g. Han characters)."
+        },
+        "source_id": {
+          "$ref": "#/$defs/sourceId",
+          "description": "来源文献标识。格式为「MAZU_卷别_卷号_篇序」，如 MAZU_DA_0000_0001。",
+          "description_en": "Source-document identifier, in the form MAZU_<volume>_<volume no.>_<entry no.>, e.g. MAZU_DA_0000_0001."
+        },
+        "source_type": {
+          "$ref": "#/$defs/sourceType",
+          "description": "文献类型（如档案、匾额、对联）。",
+          "description_en": "Type of the source document (e.g. archival record, plaque, couplet)."
+        },
+        "title": {
+          "$ref": "#/$defs/nullableString",
+          "description": "文献标题。",
+          "description_en": "Title of the source document."
+        },
+        "transcribed_text": {
+          "$ref": "#/$defs/nonEmptyString",
+          "description": "来源文献的转录文本；公开版以占位说明替代，不发布全文。",
+          "description_en": "Transcribed full text of the source document. In the public release it is replaced by a placeholder; the full text is not redistributed."
+        },
+        "updated_at": {
+          "$ref": "#/$defs/date",
+          "description": "记录最后修改日期。",
+          "description_en": "Date on which the record was last modified."
+        },
+        "validation_status": {
+          "$ref": "#/$defs/validationStatus",
+          "description": "校验状态。machine_only＝仅机器抽取；machine_checked＝经机器复核；human_validated＝经人工校验。",
+          "description_en": "Validation status: machine_only (machine extraction only), machine_checked (machine-reviewed), human_validated (human-validated)."
+        },
+        "validator_id": {
+          "$ref": "#/$defs/validatorId",
+          "description": "校验者标识；校验状态为 machine_checked / human_validated 时必填，未记录时为 null。",
+          "description_en": "Identifier of the validator. Required when validation_status is machine_checked or human_validated; null when not recorded."
+        },
+        "volume_name": {
+          "$ref": "#/$defs/nonEmptyString",
+          "description": "卷名。",
+          "description_en": "Name of the volume."
+        },
+        "volume": {
+          "type": "string",
+          "enum": [
+            "DA",
+            "BE",
+            "DL"
+          ],
+          "description": "所属卷别"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/auditableRecord"
+        },
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "Other"
+              }
+            },
+            "required": [
+              "source_type"
+            ]
+          },
+          "then": {
+            "required": [
+              "note"
+            ]
+          }
+        }
+      ]
+    },
+    "personRawProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x_": true
+      },
+      "properties": {
+        "name_raw": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "alias_raw": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "role_or_title_raw": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "affiliation_raw": {
+          "$ref": "#/$defs/nullableString"
+        }
+      }
+    },
+    "deityRawProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x_": true
+      },
+      "properties": {
+        "name_raw": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "honorific_title_raw": {
+          "$ref": "#/$defs/nullableString"
+        }
+      }
+    },
+    "locationRawProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x_": true
+      },
+      "properties": {
+        "name_raw": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "hierarchy_raw": {
+          "$ref": "#/$defs/nullableString",
+          "description": "行政区划层级的原文表述"
+        }
+      }
+    },
+    "eventRawProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x_": true
+      },
+      "properties": {
+        "name_raw": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "event_type_raw": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "time_expression_raw": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "location_expression_raw": {
+          "$ref": "#/$defs/nullableString"
+        }
+      }
+    },
+    "timeRawProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x_": true
+      },
+      "properties": {
+        "raw_text": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "nianhao": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "ganzhi": {
+          "$ref": "#/$defs/nullableString"
+        }
+      }
+    },
+    "artifactRawProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x_": true
+      },
+      "properties": {
+        "title_raw": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "artifact_type_raw": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "author_raw": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "creation_time_literal": {
+          "$ref": "#/$defs/nullableString"
+        }
+      }
+    },
+    "templeRawProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x_": true
+      },
+      "properties": {
+        "name_raw": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "temple_type_raw": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "deity_raw": {
+          "$ref": "#/$defs/nullableString",
+          "description": "主祀神的原文表述"
+        },
+        "location_raw": {
+          "$ref": "#/$defs/nullableString",
+          "description": "位置的原文表述"
+        }
+      }
+    },
+    "honorificTitleRawProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x_": true
+      },
+      "properties": {
+        "title_raw": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "issuer_raw": {
+          "$ref": "#/$defs/nullableString"
+        }
+      }
+    },
+    "conceptRawProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x_": true
+      },
+      "properties": {
+        "name_raw": {
+          "$ref": "#/$defs/nullableString",
+          "description": "概念的原始名称"
+        },
+        "category_raw": {
+          "$ref": "#/$defs/nullableString"
+        }
+      }
+    },
+    "organizationRawProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x_": true
+      },
+      "properties": {
+        "name_raw": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "org_type_raw": {
+          "$ref": "#/$defs/nullableString"
+        }
+      }
+    },
+    "entityMentionBase": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x_": {}
+      },
+      "required": [
+        "mention_id",
+        "source_id",
+        "entity_type",
+        "mention_text",
+        "evidence_text",
+        "raw_properties",
+        "extraction_method",
+        "extraction_tool",
+        "extraction_tool_version",
+        "created_at",
+        "creator_id"
+      ],
+      "properties": {
+        "canonical_id": {
+          "$ref": "#/$defs/canonicalId",
+          "description": "该提及归属的卷内规范实体标识。",
+          "description_en": "Identifier of the volume-level canonical entity to which the mention resolves."
+        },
+        "char_end": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "提及文本在来源文献全文中的结束字符位置（0 基，半开区间 [start, end)）。",
+          "description_en": "0-based Unicode character end offset over the full transcribed_text of the corresponding source_id. Offsets follow a half-open interval convention [start, end)."
+        },
+        "char_start": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "提及文本在来源文献全文中的起始字符位置（0 基，半开区间 [start, end)）。",
+          "description_en": "0-based Unicode character start offset over the full transcribed_text of the corresponding source_id. Offsets follow a half-open interval convention [start, end)."
+        },
+        "confidence": {
+          "$ref": "#/$defs/probability",
+          "description": "置信度，取值区间 0–1。",
+          "description_en": "Confidence score, in the range 0–1."
+        },
+        "created_at": {
+          "$ref": "#/$defs/date",
+          "description": "记录创建日期（YYYY-MM-DD）。",
+          "description_en": "Date on which the record was created (YYYY-MM-DD)."
+        },
+        "creator_id": {
+          "$ref": "#/$defs/creatorId",
+          "description": "创建者标识。",
+          "description_en": "Identifier of the agent that created the record."
+        },
+        "entity_type": {
+          "$ref": "#/$defs/entityType",
+          "description": "实体类型，共 10 类，取值见实体类型定义表。",
+          "description_en": "Entity type; one of the 10 controlled categories."
+        },
+        "evidence_text": {
+          "$ref": "#/$defs/nonEmptyString",
+          "description": "支撑该提及的原文证据片段。",
+          "description_en": "Short verbatim excerpt from the source text that supports the mention."
+        },
+        "extraction_confidence": {
+          "$ref": "#/$defs/probabilityOrNull",
+          "description": "抽取置信度，取值区间 0–1。",
+          "description_en": "Extraction confidence, in the range 0–1."
+        },
+        "extraction_method": {
+          "$ref": "#/$defs/extractionMethod",
+          "description": "抽取方法，当前为 LLM。",
+          "description_en": "Extraction method; currently LLM."
+        },
+        "extraction_tool": {
+          "$ref": "#/$defs/nonEmptyString",
+          "description": "抽取工具（管线阶段）。",
+          "description_en": "Extraction tool (pipeline stage) that produced the record."
+        },
+        "extraction_tool_version": {
+          "$ref": "#/$defs/nonEmptyString",
+          "description": "抽取工具版本（提示词版本）。",
+          "description_en": "Version of the extraction tool (prompt version)."
+        },
+        "mention_id": {
+          "$ref": "#/$defs/mentionId",
+          "description": "提及标识符。格式为「EM_数据集_卷别_卷号_篇序_提及序」，如 EM_MAZU_DA_0000_0032_0002。",
+          "description_en": "Mention identifier, in the form EM_<dataset>_<volume>_<volume no.>_<entry no.>_<mention no.>, e.g. EM_MAZU_DA_0000_0032_0002."
+        },
+        "mention_text": {
+          "$ref": "#/$defs/nonEmptyString",
+          "description": "该实体在原文中的写法，为原文连续片段。",
+          "description_en": "Surface form of the entity as it appears verbatim in the source text."
+        },
+        "normalized_mention_text": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "轻量规范化后的提及文本，用于对齐与检索；不替换原文写法。",
+          "description_en": "Normalized mention text used for alignment and retrieval. It is derived from mention_text according to the annotation guide and does not replace the original mention_text."
+        },
+        "note": {
+          "$ref": "#/$defs/nullableString",
+          "description": "备注。",
+          "description_en": "Free-text note."
+        },
+        "page_end": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "原书结束页。",
+          "description_en": "End page in the printed source."
+        },
+        "page_id": {
+          "$ref": "#/$defs/nullableString",
+          "description": "该记录所在原书的篇级页码范围（起止页的原文表述）。",
+          "description_en": "Page range of the record in the printed source (entry-level, as stated in the source)."
+        },
+        "page_start": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "原书起始页。",
+          "description_en": "Start page in the printed source."
+        },
+        "raw_properties": {
+          "type": "object",
+          "description": "该实体类型的原文属性集合，键随类型而异。",
+          "description_en": "Type-specific raw property object, as stated in the source text; keys vary by entity type."
+        },
+        "sentence_index": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "该提及所在的句序；未能确定时为 null。",
+          "description_en": "Sentence index of the mention within the source text; null when undetermined."
+        },
+        "source_id": {
+          "$ref": "#/$defs/sourceId",
+          "description": "来源文献标识。格式为「MAZU_卷别_卷号_篇序」，如 MAZU_DA_0000_0001。",
+          "description_en": "Source-document identifier, in the form MAZU_<volume>_<volume no.>_<entry no.>, e.g. MAZU_DA_0000_0001."
+        },
+        "updated_at": {
+          "$ref": "#/$defs/date",
+          "description": "记录最后修改日期。",
+          "description_en": "Date on which the record was last modified."
+        },
+        "validation_status": {
+          "$ref": "#/$defs/validationStatus",
+          "description": "校验状态。machine_only＝仅机器抽取；machine_checked＝经机器复核；human_validated＝经人工校验。",
+          "description_en": "Validation status: machine_only (machine extraction only), machine_checked (machine-reviewed), human_validated (human-validated)."
+        },
+        "validator_id": {
+          "$ref": "#/$defs/validatorId",
+          "description": "校验者标识；校验状态为 machine_checked / human_validated 时必填，未记录时为 null。",
+          "description_en": "Identifier of the validator. Required when validation_status is machine_checked or human_validated; null when not recorded."
+        },
+        "volume": {
+          "$ref": "#/$defs/volumeCode",
+          "description": "卷别（DA 档案卷／BE 匾额卷／DL 对联卷）。",
+          "description_en": "Volume: DA (archival), BE (plaque), or DL (couplet)."
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/auditableRecord"
+        },
+        {
+          "$ref": "#/$defs/extractedRecord"
+        },
+        {
+          "if": {
+            "properties": {
+              "char_start": {
+                "type": "integer"
+              },
+              "char_end": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "char_start",
+              "char_end"
+            ]
+          },
+          "then": {
+            "properties": {}
+          }
+        }
+      ]
+    },
+    "personCanonicalProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x_": true
+      },
+      "properties": {
+        "dynasty_or_era": {
+          "$ref": "#/$defs/nullableString",
+          "description": "所属朝代/时代"
+        },
+        "role_or_title_list": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          },
+          "description": "职官/身份头衔"
+        },
+        "affiliation_list": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "native_place_raw": {
+          "$ref": "#/$defs/nullableString"
+        }
+      }
+    },
+    "deityCanonicalProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x_": true
+      },
+      "properties": {
+        "deity_class": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "Mazu",
+            "Attendant_Deity",
+            "Local_Deity",
+            "Other",
+            null
+          ],
+          "description": "神祇类别"
+        },
+        "honorific_title_list": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "apotheosis_time_canonical_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^CT_[A-Z0-9]+_[0-9]+$"
+        }
+      }
+    },
+    "locationCanonicalProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x_": true
+      },
+      "properties": {
+        "location_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "Temple",
+            "Temple_Complex",
+            "Village",
+            "Town",
+            "County",
+            "Prefecture",
+            "Province",
+            "Port",
+            "Island",
+            "Region",
+            "Mountain",
+            "Waterway",
+            "City",
+            "Other",
+            null
+          ],
+          "description": "地点类型"
+        },
+        "hierarchy_raw": {
+          "$ref": "#/$defs/nullableString",
+          "description": "行政区划层级的原文表述"
+        },
+        "current_name": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "historical_name_list": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "chgis_id": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "latitude": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": -90,
+          "maximum": 90
+        },
+        "longitude": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": -180,
+          "maximum": 180
+        },
+        "coordinate_reference_system": {
+          "type": "string",
+          "const": "WGS84",
+          "default": "WGS84"
+        },
+        "geo_resolution": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "exact_site",
+            "settlement",
+            "county",
+            "prefecture",
+            "province",
+            "region",
+            "unknown",
+            null
+          ],
+          "description": "If geographic normalization has been attempted but the granularity remains indeterminate, use 'unknown'. If the field is not yet processed or absent, use null."
+        },
+        "geo_confidence": {
+          "$ref": "#/$defs/probability"
+        }
+      }
+    },
+    "eventCanonicalProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x_": true
+      },
+      "properties": {
+        "event_label": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "event_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "Miraculous_Manifestation",
+            "Imperial_Decree",
+            "Title_Conferral",
+            "Temple_Founding",
+            "Temple_Repair",
+            "Plaque_Dedication",
+            "Inscription_Composition",
+            "Ritual_Activity",
+            "Procession",
+            "Pilgrimage",
+            "Maritime_Voyage",
+            "Donation",
+            "Deity_Split",
+            "Historical_Record",
+            "Deity_Interaction",
+            "Other",
+            null
+          ],
+          "description": "事件类型（如重修、封赐、祭典）"
+        },
+        "description": {
+          "$ref": "#/$defs/nullableString"
+        }
+      }
+    },
+    "timeCanonicalProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x_": true
+      },
+      "properties": {
+        "raw_text_primary": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "normalized_text": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "nianhao": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "ganzhi": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "lunar_date": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "western_year_start": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Gregorian year start. Negative integers represent BCE years. Null indicates unresolved normalization."
+        },
+        "western_year_end": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Gregorian year end. Negative integers represent BCE years. Null indicates unresolved normalization."
+        },
+        "calendrical_precision": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "year",
+            "season",
+            "month",
+            "day",
+            "range",
+            "dynasty_only",
+            "unknown",
+            null
+          ]
+        },
+        "normalization_method": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "none",
+            "authority_table",
+            "manual",
+            null
+          ]
+        }
+      }
+    },
+    "artifactCanonicalProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x_": true
+      },
+      "properties": {
+        "artifact_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "Imperial_Archive",
+            "Inscription",
+            "Stele",
+            "Essay",
+            "Poem",
+            "Chronicle_Excerpt",
+            "Gazetteer_Entry",
+            "Plaque",
+            "Couplet",
+            "Plaque_Couplet",
+            "Painting",
+            "Sutra",
+            "Divination_Poem",
+            "Other",
+            null
+          ],
+          "description": "器物类型（如匾、船）"
+        },
+        "material": {
+          "$ref": "#/$defs/nullableString",
+          "description": "材质"
+        },
+        "holding_institution": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "creation_time_literal": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "creation_time_canonical_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^CT_[A-Z0-9]+_[0-9]+$"
+        },
+        "author_raw": {
+          "$ref": "#/$defs/nullableString"
+        }
+      }
+    },
+    "templeCanonicalProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x_": true
+      },
+      "properties": {
+        "temple_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "庙宇类型，保留源文献原始用字（廟／宮／會館／祠等）。不做受控值归一，以保证史料原貌；如需按类统计应在派生层另建映射。"
+        },
+        "deity_raw": {
+          "$ref": "#/$defs/nullableString",
+          "description": "主祀神的原文表述"
+        },
+        "location_raw": {
+          "$ref": "#/$defs/nullableString",
+          "description": "位置的原文表述"
+        },
+        "current_name": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "historical_name_list": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "note": {
+          "$ref": "#/$defs/nullableString"
+        }
+      }
+    },
+    "honorificTitleCanonicalProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x_": true
+      },
+      "properties": {
+        "title_text": {
+          "$ref": "#/$defs/nullableString",
+          "description": "封号文本（尊号、谥号等称号的原文）"
+        },
+        "title_level": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "Temple_Plaque",
+            "Lady",
+            "Consort",
+            "Imperial_Consort",
+            "Heavenly_Consort",
+            "Heavenly_Empress",
+            "Other",
+            null
+          ]
+        },
+        "issuer_raw": {
+          "$ref": "#/$defs/nullableString"
+        }
+      }
+    },
+    "conceptCanonicalProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x_": true
+      },
+      "properties": {
+        "concept_category": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "Divine_Function",
+            "Ritual_Purpose",
+            "Social_Function",
+            "Symbolic_Meaning",
+            null
+          ]
+        }
+      }
+    },
+    "organizationCanonicalProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x_": true
+      },
+      "properties": {
+        "org_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "Merchant_Guild",
+            "Religious_Association",
+            "Government_Office",
+            "Clan",
+            "Temple_Management_Group",
+            "Other",
+            null
+          ],
+          "description": "机构类型（如中央机构、地方官署）"
+        }
+      }
+    },
+    "canonicalEntityBase": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x_": {}
+      },
+      "required": [
+        "canonical_id",
+        "entity_type",
+        "primary_name",
+        "canonical_properties",
+        "created_at",
+        "creator_id",
+        "validation_status"
+      ],
+      "properties": {
+        "canonical_id": {
+          "$ref": "#/$defs/canonicalId",
+          "description": "该提及归属的卷内规范实体标识。",
+          "description_en": "Identifier of the volume-level canonical entity to which the mention resolves."
+        },
+        "entity_type": {
+          "$ref": "#/$defs/entityType",
+          "description": "实体类型，共 10 类，取值见实体类型定义表。",
+          "description_en": "Entity type; one of the 10 controlled categories."
+        },
+        "primary_name": {
+          "$ref": "#/$defs/nonEmptyString",
+          "description": "该实体的规范名，作为展示名称与检索主入口。",
+          "description_en": "Canonical name of the entity, used as its display name and primary retrieval key."
+        },
+        "alias_list": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          },
+          "description": "该实体的别名列表。",
+          "description_en": "List of aliases of the entity."
+        },
+        "canonical_properties": {
+          "type": "object",
+          "description": "规范化属性集合，键随实体类型而异。",
+          "description_en": "Canonical property object; keys vary by entity type."
+        },
+        "authority_ids": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "patternProperties": {
+            "^[A-Za-z0-9_:-]+$": {
+              "$ref": "#/$defs/nonEmptyString"
+            }
+          },
+          "additionalProperties": false,
+          "description": "指向外部权威库的标识。",
+          "description_en": "Identifiers pointing to external authority files."
+        },
+        "source_evidence_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "该实体对应的提及条数。",
+          "description_en": "Number of mentions of the entity."
+        },
+        "created_at": {
+          "$ref": "#/$defs/date",
+          "description": "记录创建日期（YYYY-MM-DD）。",
+          "description_en": "Date on which the record was created (YYYY-MM-DD)."
+        },
+        "updated_at": {
+          "$ref": "#/$defs/date",
+          "description": "记录最后修改日期。",
+          "description_en": "Date on which the record was last modified."
+        },
+        "creator_id": {
+          "$ref": "#/$defs/creatorId",
+          "description": "创建者标识。",
+          "description_en": "Identifier of the agent that created the record."
+        },
+        "validator_id": {
+          "$ref": "#/$defs/validatorId",
+          "description": "校验者标识；校验状态为 machine_checked / human_validated 时必填，未记录时为 null。",
+          "description_en": "Identifier of the validator. Required when validation_status is machine_checked or human_validated; null when not recorded."
+        },
+        "validation_status": {
+          "$ref": "#/$defs/validationStatus",
+          "description": "校验状态。machine_only＝仅机器抽取；machine_checked＝经机器复核；human_validated＝经人工校验。",
+          "description_en": "Validation status: machine_only (machine extraction only), machine_checked (machine-reviewed), human_validated (human-validated)."
+        },
+        "note": {
+          "$ref": "#/$defs/nullableString",
+          "description": "备注。",
+          "description_en": "Free-text note."
+        },
+        "source_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "该规范实体覆盖的源文献篇数（去重后的 distinct source_id 数）。与 source_evidence_count（提及条数）配对，二者恒有 source_count <= source_evidence_count。",
+          "description_en": "Number of distinct source documents covered by the canonical entity."
+        },
+        "deprecated": {
+          "type": "boolean",
+          "description": "该实体是否已废弃（被合并或拆分）"
+        },
+        "merged_into": {
+          "$ref": "#/$defs/nullableString",
+          "description": "该实体被合并进的规范实体 ID"
+        },
+        "split_into": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/canonicalId"
+          },
+          "description": "该实体拆分出的规范实体 ID 列表"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/auditableRecord"
+        }
+      ]
+    },
+    "canonicalLink": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x_": {}
+      },
+      "required": [
+        "link_id",
+        "mention_id",
+        "link_type",
+        "created_at",
+        "creator_id",
+        "validation_status"
+      ],
+      "properties": {
+        "link_id": {
+          "$ref": "#/$defs/linkId",
+          "description": "链接标识符。格式为「LK_数据集_卷别_卷号_篇序_序号」。",
+          "description_en": "Link identifier, in the form LK_<dataset>_<volume>_<volume no.>_<entry no.>_<serial>."
+        },
+        "mention_id": {
+          "$ref": "#/$defs/mentionId",
+          "description": "提及标识符，指向该提及在抽取层的记录。",
+          "description_en": "Mention identifier; points to the mention record in the extraction layer."
+        },
+        "canonical_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(CP|CD|CL|CE|CT|CA|TM|CH|CC|CO)_[A-Z0-9]+_[0-9]+$",
+          "description": "该提及链接到的卷内规范实体标识。",
+          "description_en": "Volume-level canonical entity to which the mention is linked."
+        },
+        "link_type": {
+          "type": "string",
+          "enum": [
+            "exact",
+            "probable",
+            "ambiguous",
+            "unresolved"
+          ],
+          "description": "链接类型：exact（精确）／probable（可能）／ambiguous（歧义）／unresolved（未解析）。",
+          "description_en": "Link type: exact, probable, ambiguous, or unresolved."
+        },
+        "link_confidence": {
+          "$ref": "#/$defs/probability",
+          "description": "链接置信度，取值区间 0–1。",
+          "description_en": "Link confidence, in the range 0–1."
+        },
+        "created_by": {
+          "$ref": "#/$defs/extractionMethod",
+          "description": "该链接的记录方。",
+          "description_en": "Agent that recorded the link."
+        },
+        "created_at": {
+          "$ref": "#/$defs/date",
+          "description": "记录创建日期（YYYY-MM-DD）。",
+          "description_en": "Date on which the record was created (YYYY-MM-DD)."
+        },
+        "updated_at": {
+          "$ref": "#/$defs/date",
+          "description": "记录最后修改日期。",
+          "description_en": "Date on which the record was last modified."
+        },
+        "creator_id": {
+          "$ref": "#/$defs/creatorId",
+          "description": "创建者标识。",
+          "description_en": "Identifier of the agent that created the record."
+        },
+        "validator_id": {
+          "$ref": "#/$defs/validatorId",
+          "description": "校验者标识；校验状态为 machine_checked / human_validated 时必填，未记录时为 null。",
+          "description_en": "Identifier of the validator. Required when validation_status is machine_checked or human_validated; null when not recorded."
+        },
+        "validation_status": {
+          "$ref": "#/$defs/validationStatus",
+          "description": "校验状态。machine_only＝仅机器抽取；machine_checked＝经机器复核；human_validated＝经人工校验。",
+          "description_en": "Validation status: machine_only (machine extraction only), machine_checked (machine-reviewed), human_validated (human-validated)."
+        },
+        "note": {
+          "$ref": "#/$defs/nullableString",
+          "description": "备注。",
+          "description_en": "Free-text note."
+        },
+        "source_id": {
+          "$ref": "#/$defs/sourceId"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/auditableRecord"
+        },
+        {
+          "if": {
+            "properties": {
+              "link_type": {
+                "const": "unresolved"
+              }
+            },
+            "required": [
+              "link_type"
+            ]
+          },
+          "then": {}
+        },
+        {
+          "if": {
+            "properties": {
+              "link_type": {
+                "enum": [
+                  "exact",
+                  "probable",
+                  "ambiguous"
+                ]
+              }
+            },
+            "required": [
+              "link_type"
+            ]
+          },
+          "then": {
+            "required": [
+              "canonical_id"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "link_type": {
+                "enum": [
+                  "ambiguous",
+                  "unresolved"
+                ]
+              }
+            },
+            "required": [
+              "link_type"
+            ]
+          },
+          "then": {
+            "required": [
+              "note"
+            ]
+          }
+        }
+      ]
+    },
+    "relationAssertion": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x_": {}
+      },
+      "required": [
+        "relation_id",
+        "source_id",
+        "subject_mention_id",
+        "predicate",
+        "object_mention_id",
+        "evidence_text",
+        "negation_flag",
+        "extraction_method",
+        "extraction_tool",
+        "extraction_tool_version",
+        "created_at",
+        "creator_id"
+      ],
+      "properties": {
+        "char_end": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "证据文本在来源文献全文中的结束字符位置（0 基，半开区间 [start, end)）。",
+          "description_en": "0-based Unicode character end offset over the full transcribed_text of the corresponding source_id. Offsets follow a half-open interval convention [start, end)."
+        },
+        "char_start": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "证据文本在来源文献全文中的起始字符位置（0 基，半开区间 [start, end)）。",
+          "description_en": "0-based Unicode character start offset over the full transcribed_text of the corresponding source_id. Offsets follow a half-open interval convention [start, end)."
+        },
+        "confidence": {
+          "$ref": "#/$defs/probability",
+          "description": "置信度，取值区间 0–1。",
+          "description_en": "Confidence score, in the range 0–1."
+        },
+        "created_at": {
+          "$ref": "#/$defs/date",
+          "description": "记录创建日期（YYYY-MM-DD）。",
+          "description_en": "Date on which the record was created (YYYY-MM-DD)."
+        },
+        "creator_id": {
+          "$ref": "#/$defs/creatorId",
+          "description": "创建者标识。",
+          "description_en": "Identifier of the agent that created the record."
+        },
+        "evidence_text": {
+          "$ref": "#/$defs/nonEmptyString",
+          "description": "支撑该提及的原文证据片段。",
+          "description_en": "Short verbatim excerpt from the source text that supports the mention."
+        },
+        "extraction_method": {
+          "$ref": "#/$defs/extractionMethod",
+          "description": "抽取方法，当前为 LLM。",
+          "description_en": "Extraction method; currently LLM."
+        },
+        "extraction_tool": {
+          "$ref": "#/$defs/nonEmptyString",
+          "description": "抽取工具（管线阶段）。",
+          "description_en": "Extraction tool (pipeline stage) that produced the record."
+        },
+        "extraction_tool_version": {
+          "$ref": "#/$defs/nonEmptyString",
+          "description": "抽取工具版本（提示词版本）。",
+          "description_en": "Version of the extraction tool (prompt version)."
+        },
+        "negation_flag": {
+          "type": "boolean",
+          "default": false,
+          "description": "该关系是否为否定表述；true 表示原文为否定句。",
+          "description_en": "Whether the relation is negated; true means the source states it in the negative."
+        },
+        "note": {
+          "$ref": "#/$defs/nullableString",
+          "description": "备注。",
+          "description_en": "Free-text note."
+        },
+        "object_mention_id": {
+          "$ref": "#/$defs/mentionId",
+          "description": "宾语提及标识，配合来源标识可回溯至原文位置。",
+          "description_en": "Identifier of the object mention; together with the source identifier it locates the evidence in the source text."
+        },
+        "object_mention_text": {
+          "$ref": "#/$defs/nullableString",
+          "description": "宾语提及的原文写法。",
+          "description_en": "Surface form of the object mention."
+        },
+        "object_text": {
+          "$ref": "#/$defs/nullableString",
+          "description": "关系宾语在原文中的写法。",
+          "description_en": "Surface form of the relation object in the source text."
+        },
+        "page_end": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "原书结束页。",
+          "description_en": "End page in the printed source."
+        },
+        "page_id": {
+          "$ref": "#/$defs/nullableString",
+          "description": "该记录所在原书的篇级页码范围（起止页的原文表述）。",
+          "description_en": "Page range of the record in the printed source (entry-level, as stated in the source)."
+        },
+        "page_start": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "原书起始页。",
+          "description_en": "Start page in the printed source."
+        },
+        "predicate": {
+          "$ref": "#/$defs/relationPredicate",
+          "description": "关系谓词，共 23 类，作为知识图谱中边的标签。",
+          "description_en": "Relation predicate; one of 23 controlled types, used as the edge label in the knowledge graph."
+        },
+        "qualifiers": {
+          "$ref": "#/$defs/qualifiersOrNull",
+          "description": "关系限定信息，对象。子字段：certainty（确定度，0–1）。",
+          "description_en": "Relation qualifiers (object). Subfield: certainty (0–1)."
+        },
+        "relation_id": {
+          "$ref": "#/$defs/relationId",
+          "description": "关系标识符。格式为「R_数据集_卷别_卷号_篇序_关系序」，如 R_MAZU_DA_0000_0001_0001；数据集段固定为 MAZU，卷号段恒为 0000。",
+          "description_en": "Relation identifier, in the form R_<dataset>_<volume>_<volume no.>_<entry no.>_<relation no.>, e.g. R_MAZU_DA_0000_0001_0001; the dataset segment is always MAZU and the volume-number segment is always 0000."
+        },
+        "source_id": {
+          "$ref": "#/$defs/sourceId",
+          "description": "来源文献标识。格式为「MAZU_卷别_卷号_篇序」，如 MAZU_DA_0000_0001。",
+          "description_en": "Source-document identifier, in the form MAZU_<volume>_<volume no.>_<entry no.>, e.g. MAZU_DA_0000_0001."
+        },
+        "subject_mention_id": {
+          "$ref": "#/$defs/mentionId",
+          "description": "主语提及标识，配合来源标识可回溯至原文位置。",
+          "description_en": "Identifier of the subject mention; together with the source identifier it locates the evidence in the source text."
+        },
+        "subject_mention_text": {
+          "$ref": "#/$defs/nullableString",
+          "description": "主语提及的原文写法。",
+          "description_en": "Surface form of the subject mention."
+        },
+        "subject_text": {
+          "$ref": "#/$defs/nullableString",
+          "description": "关系主语在原文中的写法。",
+          "description_en": "Surface form of the relation subject in the source text."
+        },
+        "updated_at": {
+          "$ref": "#/$defs/date",
+          "description": "记录最后修改日期。",
+          "description_en": "Date on which the record was last modified."
+        },
+        "validation_status": {
+          "$ref": "#/$defs/validationStatus",
+          "description": "校验状态。machine_only＝仅机器抽取；machine_checked＝经机器复核；human_validated＝经人工校验。",
+          "description_en": "Validation status: machine_only (machine extraction only), machine_checked (machine-reviewed), human_validated (human-validated)."
+        },
+        "validator_id": {
+          "$ref": "#/$defs/validatorId",
+          "description": "校验者标识；校验状态为 machine_checked / human_validated 时必填，未记录时为 null。",
+          "description_en": "Identifier of the validator. Required when validation_status is machine_checked or human_validated; null when not recorded."
+        },
+        "volume": {
+          "$ref": "#/$defs/volumeCode",
+          "description": "卷别（DA 档案卷／BE 匾额卷／DL 对联卷）。",
+          "description_en": "Volume: DA (archival), BE (plaque), or DL (couplet)."
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/auditableRecord"
+        },
+        {
+          "$ref": "#/$defs/extractedRecord"
+        }
+      ]
+    },
+    "dataPackage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_records",
+        "entity_mentions",
+        "canonical_entities",
+        "canonical_links",
+        "relation_assertions"
+      ],
+      "properties": {
+        "source_records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sourceRecord"
+          }
+        },
+        "entity_mentions": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/entityMentionBase"
+              },
+              {
+                "if": {
+                  "properties": {
+                    "entity_type": {
+                      "const": "Person"
+                    }
+                  },
+                  "required": [
+                    "entity_type"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "raw_properties": {
+                      "$ref": "#/$defs/personRawProperties"
+                    },
+                    "mention_id": {
+                      "pattern": "^EM_[A-Z0-9]+_[A-Za-z0-9]+_[^_]+_[^_]+_[0-9]{4,}$"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "entity_type": {
+                      "const": "Deity"
+                    }
+                  },
+                  "required": [
+                    "entity_type"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "raw_properties": {
+                      "$ref": "#/$defs/deityRawProperties"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "entity_type": {
+                      "const": "Location"
+                    }
+                  },
+                  "required": [
+                    "entity_type"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "raw_properties": {
+                      "$ref": "#/$defs/locationRawProperties"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "entity_type": {
+                      "const": "Event"
+                    }
+                  },
+                  "required": [
+                    "entity_type"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "raw_properties": {
+                      "$ref": "#/$defs/eventRawProperties"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "entity_type": {
+                      "const": "Time"
+                    }
+                  },
+                  "required": [
+                    "entity_type"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "raw_properties": {
+                      "$ref": "#/$defs/timeRawProperties"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "entity_type": {
+                      "const": "Artifact"
+                    }
+                  },
+                  "required": [
+                    "entity_type"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "raw_properties": {
+                      "$ref": "#/$defs/artifactRawProperties"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "entity_type": {
+                      "const": "Temple"
+                    }
+                  },
+                  "required": [
+                    "entity_type"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "raw_properties": {
+                      "$ref": "#/$defs/templeRawProperties"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "entity_type": {
+                      "const": "HonorificTitle"
+                    }
+                  },
+                  "required": [
+                    "entity_type"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "raw_properties": {
+                      "$ref": "#/$defs/honorificTitleRawProperties"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "entity_type": {
+                      "const": "Concept"
+                    }
+                  },
+                  "required": [
+                    "entity_type"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "raw_properties": {
+                      "$ref": "#/$defs/conceptRawProperties"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "entity_type": {
+                      "const": "Organization"
+                    }
+                  },
+                  "required": [
+                    "entity_type"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "raw_properties": {
+                      "$ref": "#/$defs/organizationRawProperties"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "canonical_entities": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/canonicalEntityBase"
+              },
+              {
+                "if": {
+                  "properties": {
+                    "entity_type": {
+                      "const": "Person"
+                    }
+                  },
+                  "required": [
+                    "entity_type"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "canonical_id": {
+                      "pattern": "^CP_[A-Z0-9]+_[0-9]+$"
+                    },
+                    "canonical_properties": {
+                      "$ref": "#/$defs/personCanonicalProperties"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "entity_type": {
+                      "const": "Deity"
+                    }
+                  },
+                  "required": [
+                    "entity_type"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "canonical_id": {
+                      "pattern": "^CD_[A-Z0-9]+_[0-9]+$"
+                    },
+                    "canonical_properties": {
+                      "$ref": "#/$defs/deityCanonicalProperties"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "entity_type": {
+                      "const": "Location"
+                    }
+                  },
+                  "required": [
+                    "entity_type"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "canonical_id": {
+                      "pattern": "^CL_[A-Z0-9]+_[0-9]+$"
+                    },
+                    "canonical_properties": {
+                      "$ref": "#/$defs/locationCanonicalProperties"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "entity_type": {
+                      "const": "Event"
+                    }
+                  },
+                  "required": [
+                    "entity_type"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "canonical_id": {
+                      "pattern": "^CE_[A-Z0-9]+_[0-9]+$"
+                    },
+                    "canonical_properties": {
+                      "$ref": "#/$defs/eventCanonicalProperties"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "entity_type": {
+                      "const": "Time"
+                    }
+                  },
+                  "required": [
+                    "entity_type"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "canonical_id": {
+                      "pattern": "^CT_[A-Z0-9]+_[0-9]+$"
+                    },
+                    "canonical_properties": {
+                      "$ref": "#/$defs/timeCanonicalProperties"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "entity_type": {
+                      "const": "Artifact"
+                    }
+                  },
+                  "required": [
+                    "entity_type"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "canonical_id": {
+                      "pattern": "^CA_[A-Z0-9]+_[0-9]+$"
+                    },
+                    "canonical_properties": {
+                      "$ref": "#/$defs/artifactCanonicalProperties"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "entity_type": {
+                      "const": "Temple"
+                    }
+                  },
+                  "required": [
+                    "entity_type"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "canonical_id": {
+                      "pattern": "^TM_[A-Z0-9]+_[0-9]+$"
+                    },
+                    "canonical_properties": {
+                      "$ref": "#/$defs/templeCanonicalProperties"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "entity_type": {
+                      "const": "HonorificTitle"
+                    }
+                  },
+                  "required": [
+                    "entity_type"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "canonical_id": {
+                      "pattern": "^CH_[A-Z0-9]+_[0-9]+$"
+                    },
+                    "canonical_properties": {
+                      "$ref": "#/$defs/honorificTitleCanonicalProperties"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "entity_type": {
+                      "const": "Concept"
+                    }
+                  },
+                  "required": [
+                    "entity_type"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "canonical_id": {
+                      "pattern": "^CC_[A-Z0-9]+_[0-9]+$"
+                    },
+                    "canonical_properties": {
+                      "$ref": "#/$defs/conceptCanonicalProperties"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "entity_type": {
+                      "const": "Organization"
+                    }
+                  },
+                  "required": [
+                    "entity_type"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "canonical_id": {
+                      "pattern": "^CO_[A-Z0-9]+_[0-9]+$"
+                    },
+                    "canonical_properties": {
+                      "$ref": "#/$defs/organizationCanonicalProperties"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "entity_type": {
+                      "const": "Deity"
+                    },
+                    "canonical_properties": {
+                      "type": "object",
+                      "properties": {
+                        "deity_class": {
+                          "const": "Other"
+                        }
+                      },
+                      "required": [
+                        "deity_class"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "entity_type",
+                    "canonical_properties"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "note"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "entity_type": {
+                      "const": "Location"
+                    },
+                    "canonical_properties": {
+                      "type": "object",
+                      "properties": {
+                        "location_type": {
+                          "const": "Other"
+                        }
+                      },
+                      "required": [
+                        "location_type"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "entity_type",
+                    "canonical_properties"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "note"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "entity_type": {
+                      "const": "Event"
+                    },
+                    "canonical_properties": {
+                      "type": "object",
+                      "properties": {
+                        "event_type": {
+                          "const": "Other"
+                        }
+                      },
+                      "required": [
+                        "event_type"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "entity_type",
+                    "canonical_properties"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "note"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "entity_type": {
+                      "const": "Artifact"
+                    },
+                    "canonical_properties": {
+                      "type": "object",
+                      "properties": {
+                        "artifact_type": {
+                          "const": "Other"
+                        }
+                      },
+                      "required": [
+                        "artifact_type"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "entity_type",
+                    "canonical_properties"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "note"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "entity_type": {
+                      "const": "Temple"
+                    },
+                    "canonical_properties": {
+                      "type": "object",
+                      "properties": {
+                        "temple_type": {
+                          "const": "Other"
+                        }
+                      },
+                      "required": [
+                        "temple_type"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "entity_type",
+                    "canonical_properties"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "canonical_properties": {
+                      "required": [
+                        "note"
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "entity_type": {
+                      "const": "HonorificTitle"
+                    },
+                    "canonical_properties": {
+                      "type": "object",
+                      "properties": {
+                        "title_level": {
+                          "const": "Other"
+                        }
+                      },
+                      "required": [
+                        "title_level"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "entity_type",
+                    "canonical_properties"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "note"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "entity_type": {
+                      "const": "Organization"
+                    },
+                    "canonical_properties": {
+                      "type": "object",
+                      "properties": {
+                        "org_type": {
+                          "const": "Other"
+                        }
+                      },
+                      "required": [
+                        "org_type"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "entity_type",
+                    "canonical_properties"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "note"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "canonical_links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/canonicalLink"
+          }
+        },
+        "relation_assertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/relationAssertion"
+          }
+        },
+        "entities_unified": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unifiedEntity"
+          },
+          "description": "统一实体表。跨卷统一层（14 阶段跨卷消歧 + 15 阶段统一图谱）的交付文件。单卷交付包可不含此三项，故未列入 dataPackage.required。"
+        },
+        "relations_unified": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unifiedRelation"
+          },
+          "description": "统一关系表。跨卷统一层（14 阶段跨卷消歧 + 15 阶段统一图谱）的交付文件。单卷交付包可不含此三项，故未列入 dataPackage.required。"
+        },
+        "links_unified": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unifiedLink"
+          },
+          "description": "提及级链接表。跨卷统一层（14 阶段跨卷消歧 + 15 阶段统一图谱）的交付文件。单卷交付包可不含此三项，故未列入 dataPackage.required。"
+        }
+      }
+    },
+    "volumeCode": {
+      "type": "string",
+      "enum": [
+        "DA",
+        "BE",
+        "DL"
+      ],
+      "description": "卷别代码：DA＝档案卷、BE＝匾额卷、DL＝对联卷。"
+    },
+    "domainCategory": {
+      "type": "string",
+      "enum": [
+        "single_volume",
+        "cross_volume"
+      ],
+      "description": "实体来源域：single_volume＝仅出现在单一卷；cross_volume＝跨卷消歧后由两卷及以上合并而成。"
+    },
+    "unifiedId": {
+      "type": "string",
+      "pattern": "^UM_(CP|CD|CL|CE|CT|CA|TM|CH|CC|CO)_[0-9]{5}$",
+      "description": "跨卷统一实体标识符，形如 UM_实体类型前缀_五位序号（如 UM_CD_00001）。前缀与 entity_type 严格一一对应，由 15 阶段统一图谱构建时分配。"
+    },
+    "crossVolumeGroupId": {
+      "type": "string",
+      "pattern": "^XV_(CP|CD|CL|CE|CT|CA|TM|CH|CC|CO)_[0-9]{5}$",
+      "description": "跨卷消歧分组标识符，形如 XV_实体类型前缀_五位序号。14 阶段把多卷提及归入同一分组，组内选定唯一幸存实体进入交付数据；组与幸存实体一一对应，无幸存实体的分组不进入交付数据。"
+    },
+    "sourceEntityRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x_": true
+      },
+      "required": [
+        "canonical_id",
+        "volume",
+        "primary_name",
+        "source_count",
+        "source_evidence_count"
+      ],
+      "properties": {
+        "canonical_id": {
+          "$ref": "#/$defs/canonicalId"
+        },
+        "volume": {
+          "$ref": "#/$defs/volumeCode"
+        },
+        "primary_name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "source_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source_evidence_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "description": "统一实体在某卷中对应的单卷规范实体（来源追溯链：entities_unified_id → canonical_id）。"
+    },
+    "unifiedEntity": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x_": true
+      },
+      "required": [
+        "entities_unified_id",
+        "entity_type",
+        "primary_name",
+        "volumes",
+        "domain_category",
+        "total_mentions",
+        "source_entities",
+        "unified_properties",
+        "cross_volume_group_id"
+      ],
+      "properties": {
+        "entities_unified_id": {
+          "$ref": "#/$defs/unifiedId",
+          "description": "统一实体标识符。实体在统一图谱中的全局唯一主键，格式为「UM_类型前缀_五位序号」",
+          "description_en": "Unified entity identifier: the global primary key in the unified graph, in the form UM_<type prefix>_<five digits>, e.g. UM_CD_00001."
+        },
+        "entity_type": {
+          "$ref": "#/$defs/entityType",
+          "description": "实体类型。实体的语义类别，共 10 类，取值见 Table S4",
+          "description_en": "Entity type; one of the 10 controlled categories."
+        },
+        "primary_name": {
+          "$ref": "#/$defs/nonEmptyString",
+          "description": "规范名。综合各卷来源实体后选定的规范名称，作为展示名称与检索主入口",
+          "description_en": "Canonical name of the entity, used as its display name and primary retrieval key."
+        },
+        "volumes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/volumeCode"
+          },
+          "description": "涉及卷别。该实体出现的卷别列表；跨卷实体包含多个卷别",
+          "description_en": "List of volumes in which the entity occurs; cross-volume entities list more than one."
+        },
+        "domain_category": {
+          "$ref": "#/$defs/domainCategory",
+          "description": "域类别。single_volume 表示仅出现于单一卷别；cross_volume 表示经跨卷消歧合并的多卷实体",
+          "description_en": "Domain category: single_volume or cross_volume (merged across volumes by cross-volume disambiguation)."
+        },
+        "total_mentions": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "提及总数。该实体全部来源实体的提及条数之和",
+          "description_en": "Total number of mentions, summed over all of the entity’s source entities."
+        },
+        "source_entities": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/sourceEntityRef"
+          },
+          "description": "来源实体列表。合并前各卷原始实体的消歧明细，为对象数组；子字段：canonical_id（来源实体规范标识）、volume（所在卷别）、primary_name（来源实体名称）、source_count（该来源实体覆盖的源文献篇数）、source_evidence_count（该来源实体的提及条数）",
+          "description_en": "Array of source-entity objects recording the pre-merge canonical entities, with subfields canonical_id, volume, primary_name, source_count and source_evidence_count."
+        },
+        "unified_properties": {
+          "type": "object",
+          "description": "组内所选主实体的完整 canonical_properties 属性对象，保留该记录的缺省值。",
+          "description_en": "The complete canonical_properties object of the selected primary member, with missing values preserved."
+        },
+        "cross_volume_group_id": {
+          "$ref": "#/$defs/crossVolumeGroupId",
+          "description": "跨卷分组标识。格式为「XV_类型前缀_五位序号」。所有实体均携带该字段，跨卷组内共享同一取值。",
+          "description_en": "Cross-volume group identifier, in the form XV_<type prefix>_<five digits>. Present on every entity; all members of a group share the same value."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "domain_category": {
+                "const": "cross_volume"
+              }
+            },
+            "required": [
+              "domain_category"
+            ]
+          },
+          "then": {
+            "properties": {
+              "volumes": {
+                "minItems": 2
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "domain_category": {
+                "const": "single_volume"
+              }
+            },
+            "required": [
+              "domain_category"
+            ]
+          },
+          "then": {
+            "properties": {
+              "volumes": {
+                "maxItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "entity_type": {
+                "const": "Person"
+              }
+            },
+            "required": [
+              "entity_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "cross_volume_group_id": {
+                "pattern": "^XV_CP_[0-9]{5}$"
+              },
+              "entities_unified_id": {
+                "pattern": "^UM_CP_[0-9]{5}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "entity_type": {
+                "const": "Deity"
+              }
+            },
+            "required": [
+              "entity_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "cross_volume_group_id": {
+                "pattern": "^XV_CD_[0-9]{5}$"
+              },
+              "entities_unified_id": {
+                "pattern": "^UM_CD_[0-9]{5}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "entity_type": {
+                "const": "Location"
+              }
+            },
+            "required": [
+              "entity_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "cross_volume_group_id": {
+                "pattern": "^XV_CL_[0-9]{5}$"
+              },
+              "entities_unified_id": {
+                "pattern": "^UM_CL_[0-9]{5}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "entity_type": {
+                "const": "Event"
+              }
+            },
+            "required": [
+              "entity_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "cross_volume_group_id": {
+                "pattern": "^XV_CE_[0-9]{5}$"
+              },
+              "entities_unified_id": {
+                "pattern": "^UM_CE_[0-9]{5}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "entity_type": {
+                "const": "Time"
+              }
+            },
+            "required": [
+              "entity_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "cross_volume_group_id": {
+                "pattern": "^XV_CT_[0-9]{5}$"
+              },
+              "entities_unified_id": {
+                "pattern": "^UM_CT_[0-9]{5}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "entity_type": {
+                "const": "Artifact"
+              }
+            },
+            "required": [
+              "entity_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "cross_volume_group_id": {
+                "pattern": "^XV_CA_[0-9]{5}$"
+              },
+              "entities_unified_id": {
+                "pattern": "^UM_CA_[0-9]{5}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "entity_type": {
+                "const": "Temple"
+              }
+            },
+            "required": [
+              "entity_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "cross_volume_group_id": {
+                "pattern": "^XV_TM_[0-9]{5}$"
+              },
+              "entities_unified_id": {
+                "pattern": "^UM_TM_[0-9]{5}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "entity_type": {
+                "const": "HonorificTitle"
+              }
+            },
+            "required": [
+              "entity_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "cross_volume_group_id": {
+                "pattern": "^XV_CH_[0-9]{5}$"
+              },
+              "entities_unified_id": {
+                "pattern": "^UM_CH_[0-9]{5}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "entity_type": {
+                "const": "Concept"
+              }
+            },
+            "required": [
+              "entity_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "cross_volume_group_id": {
+                "pattern": "^XV_CC_[0-9]{5}$"
+              },
+              "entities_unified_id": {
+                "pattern": "^UM_CC_[0-9]{5}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "entity_type": {
+                "const": "Organization"
+              }
+            },
+            "required": [
+              "entity_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "cross_volume_group_id": {
+                "pattern": "^XV_CO_[0-9]{5}$"
+              },
+              "entities_unified_id": {
+                "pattern": "^UM_CO_[0-9]{5}$"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "unifiedRelation": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x_": true
+      },
+      "required": [
+        "relation_id",
+        "subject_unified_id",
+        "object_unified_id",
+        "predicate",
+        "subject_mention_id",
+        "object_mention_id",
+        "evidence_text",
+        "volume",
+        "source_id",
+        "confidence",
+        "negation_flag"
+      ],
+      "properties": {
+        "relation_id": {
+          "$ref": "#/$defs/relationId",
+          "description": "关系标识符。关系的全局唯一主键，格式为「R_数据集_卷别_卷号_篇序_关系序」，如 R_MAZU_DA_0000_0001_0001（数据集固定 MAZU、卷号段恒为 0000）。",
+          "description_en": "Relation identifier, in the form R_<dataset>_<volume>_<volume no.>_<entry no.>_<relation no.>, e.g. R_MAZU_DA_0000_0001_0001; the dataset segment is always MAZU and the volume-number segment is always 0000."
+        },
+        "subject_unified_id": {
+          "$ref": "#/$defs/unifiedId",
+          "description": "主语实体标识。关系主语的统一实体标识，指向 entities_unified 的 entities_unified_id",
+          "description_en": "Unified identifier of the relation subject; points to entities_unified_id in entities_unified."
+        },
+        "object_unified_id": {
+          "$ref": "#/$defs/unifiedId",
+          "description": "宾语实体标识。关系宾语的统一实体标识，指向 entities_unified 的 entities_unified_id",
+          "description_en": "Unified identifier of the relation object; points to entities_unified_id in entities_unified."
+        },
+        "predicate": {
+          "$ref": "#/$defs/relationPredicate",
+          "description": "关系谓词。关系的语义类别，共 23 类，作为图中边的标签",
+          "description_en": "Relation predicate; one of 23 controlled types, used as the edge label in the knowledge graph."
+        },
+        "subject_mention_id": {
+          "$ref": "#/$defs/mentionId",
+          "description": "主语提及标识。主语实体在原文中的具体提及标识，配合来源标识可回溯至原文位置",
+          "description_en": "Identifier of the subject mention; together with the source identifier it locates the evidence in the source text."
+        },
+        "object_mention_id": {
+          "$ref": "#/$defs/mentionId",
+          "description": "宾语提及标识。宾语实体在原文中的具体提及标识，配合来源标识可回溯至原文位置",
+          "description_en": "Identifier of the object mention; together with the source identifier it locates the evidence in the source text."
+        },
+        "evidence_text": {
+          "$ref": "#/$defs/nonEmptyString",
+          "description": "证据文本。支撑该关系的原文句子或片段，供人工核验抽取正确性",
+          "description_en": "Short verbatim excerpt from the source text that supports the mention."
+        },
+        "volume": {
+          "$ref": "#/$defs/volumeCode",
+          "description": "卷别。关系抽取自的卷别（DA 档案卷／BE 匾额卷／DL 对联卷）",
+          "description_en": "Volume: DA (archival), BE (plaque), or DL (couplet)."
+        },
+        "source_id": {
+          "$ref": "#/$defs/sourceId",
+          "description": "来源文献标识。关系的原始出处文献标识，可回溯至源文本",
+          "description_en": "Source-document identifier, in the form MAZU_<volume>_<volume no.>_<entry no.>, e.g. MAZU_DA_0000_0001."
+        },
+        "confidence": {
+          "$ref": "#/$defs/probability",
+          "description": "置信度。抽取引擎给出的置信评分，取值区间 0–1，用于质量过滤与审核排序",
+          "description_en": "Confidence score, in the range 0–1."
+        },
+        "negation_flag": {
+          "type": "boolean",
+          "default": false,
+          "description": "否定极性标记。透传自关系证据表；true 表示史料明确否定的陈述，RDF 图谱中仅保留带 ex:negationFlag true 的断言节点，不生成肯定式直接边与 CIDOC CRM 边。",
+          "description_en": "Negation polarity flag propagated from relation_evidence_public.jsonl; true means the source states it in the negative, and RDF export retains only the RelationAssertion with ex:negationFlag true without affirmative direct or CIDOC CRM edges."
+        }
+      },
+      "description": "统一关系表：关系端点已由 mention 级解析至 entities_unified_id，但保留 subject/object_mention_id 以维持证据可追溯。"
+    },
+    "unifiedLink": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x_": true
+      },
+      "required": [
+        "mention_id",
+        "source_id",
+        "entities_unified_id",
+        "original_canonical_id",
+        "resolved_canonical_id",
+        "volume",
+        "link_confidence",
+        "link_type"
+      ],
+      "properties": {
+        "mention_id": {
+          "$ref": "#/$defs/mentionId",
+          "description": "提及标识符，指向该提及在抽取层的记录。",
+          "description_en": "Mention identifier; points to the mention record in the extraction layer."
+        },
+        "source_id": {
+          "$ref": "#/$defs/sourceId",
+          "description": "来源文献标识。格式为「MAZU_卷别_卷号_篇序」，如 MAZU_DA_0000_0001。",
+          "description_en": "Source-document identifier, in the form MAZU_<volume>_<volume no.>_<entry no.>, e.g. MAZU_DA_0000_0001."
+        },
+        "entities_unified_id": {
+          "$ref": "#/$defs/unifiedId",
+          "description": "该提及所属的统一实体标识。",
+          "description_en": "Unified entity to which the mention is linked."
+        },
+        "original_canonical_id": {
+          "$ref": "#/$defs/canonicalId",
+          "description": "卷内消歧前的规范实体标识。",
+          "description_en": "Volume-level canonical identifier before disambiguation."
+        },
+        "resolved_canonical_id": {
+          "$ref": "#/$defs/canonicalId",
+          "description": "卷内消歧后的规范实体标识。",
+          "description_en": "Volume-level canonical identifier after disambiguation."
+        },
+        "volume": {
+          "$ref": "#/$defs/volumeCode",
+          "description": "卷别（DA 档案卷／BE 匾额卷／DL 对联卷）。",
+          "description_en": "Volume: DA (archival), BE (plaque), or DL (couplet)."
+        },
+        "link_confidence": {
+          "$ref": "#/$defs/probability",
+          "description": "链接置信度，取值区间 0–1。",
+          "description_en": "Link confidence, in the range 0–1."
+        },
+        "link_type": {
+          "type": "string",
+          "enum": [
+            "exact",
+            "probable",
+            "ambiguous",
+            "unresolved"
+          ],
+          "description": "链接类型：exact（精确）／probable（可能）／ambiguous（歧义）／unresolved（未解析）。",
+          "description_en": "Link type: exact, probable, ambiguous, or unresolved."
+        }
+      },
+      "description": "提及级链接表：把单卷 canonical 层的每条 mention 映射到跨卷 entities_unified_id，是 mention 级与 unified 级之间的桥接文件（21,020 条 = 三卷全部提及）。"
+    },
+    "probabilityOrNull": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "置信度，取值区间 0–1；该字段在本记录所属运行中未产出时为 null。",
+      "description_en": "Confidence score in the range 0–1, or null when the field was not produced by the run that created the record."
+    },
+    "qualifiersOrNull": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/qualifiers"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "关系限定信息；该字段在本记录所属运行中未产出时为 null。",
+      "description_en": "Relation qualifiers, or null when the field was not produced by the run that created the record."
+    }
+  }
+}

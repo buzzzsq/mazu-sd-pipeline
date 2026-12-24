@@ -1,0 +1,5 @@
+# Reproduction environment tested with Python 3.9.11 (Windows).
+matplotlib>=3.5.0
+openpyxl>=3.0.0
+rdflib==7.6.0  # SPARQL results in the paper
+jsonschema>=4.0.0

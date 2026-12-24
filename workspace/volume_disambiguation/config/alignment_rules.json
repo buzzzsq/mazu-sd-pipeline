@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "description": "Entity alignment rules for Mazu DA — exact NFKC match only",
+
+  "canonical_prefix_map": {
+    "Person": "CP",
+    "Deity": "CD",
+    "Location": "CL",
+    "Event": "CE",
+    "Time": "CT",
+    "Artifact": "CA",
+    "Temple": "TM",
+    "HonorificTitle": "CH",
+    "Concept": "CC",
+    "Organization": "CO"
+  },
+
+  "type_processing_order": [
+    "Deity",
+    "Temple",
+    "Organization",
+    "Person",
+    "Artifact",
+    "Location",
+    "Event",
+    "Time",
+    "HonorificTitle",
+    "Concept"
+  ],
+
+  "canonical_properties_template": {
+    "Person": {
+      "dynasty_or_era": null,
+      "role_or_title_list": null
+    },
+    "Deity": {
+      "deity_class": null,
+      "honorific_title_list": null
+    },
+    "Location": {
+      "location_type": null,
+      "hierarchy_raw": null,
+      "historical_name_list": null
+    },
+    "Event": {
+      "event_type": null,
+      "description": null
+    },
+    "Temple": {
+      "temple_type": null,
+      "deity_raw": null,
+      "location_raw": null,
+      "historical_name_list": null
+    },
+    "Time": {},
+    "Artifact": {},
+    "HonorificTitle": {},
+    "Concept": {},
+    "Organization": {}
+  }
+}

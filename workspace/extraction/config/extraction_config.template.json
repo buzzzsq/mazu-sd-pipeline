@@ -1,0 +1,83 @@
+{
+  "schema_version": "20260421",
+  "dataset_prefix": "MAZU",
+  "collection_prefix": "DA",
+  "temperature": 0,
+  "top_p": 1,
+  "max_output_tokens": 384000,
+  "max_completion_tokens": 384000,
+  "timeout": 1200,
+  "max_retries": 2,
+  "retry_sleep": 20,
+  "heartbeat_interval": 30,
+  "stream": true,
+  "token_estimation": {
+    "cjk_chars_per_token": 1.0,
+    "ascii_chars_per_token": 4.0,
+    "context_safety_ratio": 0.75
+  },
+  "key_file": "llm/key.txt",
+  "stages": {
+    "stage1": {
+      "provider": "deepseek_official",
+      "model": "deepseek-v4-pro",
+      "deepseek_model_variant": "pro",
+      "base_url": "https://api.deepseek.com",
+      "temperature": 0,
+      "top_p": 1,
+      "api_key_environment_variable": "DEEPSEEK_API_KEY",
+      "key_file": "llm/key.txt",
+      "prompt": "prompts/stage1_extraction_prompt.txt",
+      "context_window_tokens": 1000000,
+      "max_input_tokens": 616000,
+      "max_output_tokens": 384000,
+      "max_completion_tokens": 384000,
+      "stream": true,
+      "disable_thinking": true,
+      "long_text_policy": {
+        "enabled": true,
+        "preserve_completeness": true,
+        "split_reason": "only_when_required_by_input_context_or_after_document_structure_analysis",
+        "default_strategy": "single_source_complete_extraction_with_high_output_budget"
+      }
+    },
+    "stage2": {
+      "provider": "deepseek_official",
+      "model": "deepseek-v4-flash",
+      "deepseek_model_variant": "flash",
+      "base_url": "https://api.deepseek.com",
+      "temperature": 0,
+      "top_p": 1,
+      "api_key_environment_variable": "DEEPSEEK_API_KEY",
+      "key_file": "llm/key.txt",
+      "prompt": "prompts/stage2_review_prompt.txt",
+      "context_window_tokens": 198000,
+      "max_input_tokens": 198000,
+      "max_output_tokens": 131072,
+      "max_completion_tokens": 131072,
+      "stream": true,
+      "disable_thinking": true
+    },
+    "stage3": {
+      "provider": "deepseek_official",
+      "model": "deepseek-v4-pro",
+      "deepseek_model_variant": "pro",
+      "base_url": "https://api.deepseek.com",
+      "temperature": 0,
+      "top_p": 1,
+      "api_key_environment_variable": "DEEPSEEK_API_KEY",
+      "key_file": "llm/key.txt",
+      "prompt": "prompts/stage3_adjudication_prompt.txt",
+      "context_window_tokens": 1000000,
+      "max_input_tokens": 616000,
+      "max_output_tokens": 384000,
+      "max_completion_tokens": 384000,
+      "stream": true,
+      "disable_thinking": true
+    }
+  },
+  "public_release_scope": "structured_data_and_short_evidence_only",
+  "full_text_redistribution_default": false,
+  "notes": "Copy this file to config/extraction_config.local.json for local settings. Do not commit API keys. All extraction stages use the DeepSeek official API. By default stage1/stage3 use pro and stage2 uses flash to reduce same-model correlated review errors; set a stage-level deepseek_model_variant to override. For llm/key.txt, use either one DeepSeek key line, KEY=VALUE format, or the legacy two-line format where line 2 is the DeepSeek key.",
+  "deepseek_model_variant": "pro"
+}

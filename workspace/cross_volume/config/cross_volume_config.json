@@ -1,0 +1,58 @@
+{
+  "schema_version": "20260708",
+  "description": "DA/DL/BE 三卷跨卷实体消歧配置（路径相对本阶段目录）",
+
+  "volumes": {
+    "DA": {
+      "label": "档案文献卷",
+      "canonical_entities": "data/input/DA/canonical_entities.jsonl",
+      "canonical_links": "data/input/DA/canonical_links.jsonl",
+      "aligned_dir": "data/input/DA/aligned",
+      "entity_count": 4730,
+      "mention_count": 6935
+    },
+    "DL": {
+      "label": "对联卷",
+      "canonical_entities": "data/input/DL/canonical_entities.jsonl",
+      "canonical_links": "data/input/DL/canonical_links.jsonl",
+      "aligned_dir": "data/input/DL/aligned",
+      "entity_count": 4869,
+      "mention_count": 6526
+    },
+    "BE": {
+      "label": "匾额卷",
+      "canonical_entities": "data/input/BE/canonical_entities.jsonl",
+      "canonical_links": "data/input/BE/canonical_links.jsonl",
+      "aligned_dir": "data/input/BE/aligned",
+      "entity_count": 6017,
+      "mention_count": 7559
+    }
+  },
+
+  "cross_volume_prefix": "XV",
+  "total_input_entities": 15616,
+
+  "same_name_types": ["Temple", "Person"],
+  "diff_name_types": ["Deity", "Temple", "Location", "HonorificTitle"],
+
+  "auto_confidence": 0.85,
+  "llm_confidence_min": 0.45,
+
+  "context_max_per_entity": 3,
+  "context_char_limit": 400,
+  "diff_name_batch_size": 5,
+
+  "type_processing_order": [
+    "Deity", "Temple", "Organization", "Person", "Artifact",
+    "Location", "Event", "Time", "HonorificTitle", "Concept"
+  ],
+
+  "canonical_prefix_map": {
+    "Person": "CP", "Deity": "CD", "Location": "CL",
+    "Event": "CE", "Time": "CT", "Artifact": "CA",
+    "Temple": "TM", "HonorificTitle": "CH", "Concept": "CC",
+    "Organization": "CO"
+  },
+
+  "note": "跨卷消歧不创建新实体，而是建立跨卷实体等价组（equivalence groups）。输出为 cross_volume_groups.jsonl，每组包含来自不同卷的 canonical_id 列表。"
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": "20260617",
+  "description": "跨卷消歧规则 — 复用 BE/DL 的领域别名知识，适配 DA/DL/BE 三卷跨卷场景",
+
+  "deity": {
+    "known_aliases": [
+      {"canonical_name": "媽祖", "aliases": ["天后", "天妃", "天上聖母", "媽祖婆", "娘媽", "媽祖娘娘", "天后娘娘", "天妃娘娘", "靈惠夫人", "靈惠妃", "靈惠天妃", "護國庇民天妃", "護國天妃", "天后聖母", "聖母", "媽祖神", "天上聖母媽祖", "天妃媽祖", "天后媽祖", "天后聖妃", "靈應夫人", "威靈夫人", "天妃聖母", "昭應夫人", "靈感夫人", "惠靈夫人", "顯應夫人", "昭惠夫人", "靈惠天妃娘娘", "天后元君", "碧霞元君", "順濟聖妃", "聖妃", "神姑"], "note": "妈祖36变体"},
+      {"canonical_name": "關帝", "aliases": ["關公", "關聖帝君", "關羽", "關雲長", "漢壽亭侯", "壯繆侯"], "note": "关帝别名"},
+      {"canonical_name": "觀音", "aliases": ["觀世音", "觀音大士", "觀音菩薩", "觀自在", "南海觀音"], "note": "观音别名"},
+      {"canonical_name": "龍王", "aliases": ["海龍王", "龍神", "東海龍王"], "note": "龙王别名"},
+      {"canonical_name": "城隍", "aliases": ["城隍爺", "城隍神", "城隍公"], "note": "城隍别名"},
+      {"canonical_name": "文昌帝君", "aliases": ["文昌", "文昌君", "梓潼帝君"], "note": "文昌别名"},
+      {"canonical_name": "保生大帝", "aliases": ["吳真人", "吳夲", "大道公"], "note": "保生大帝别名"},
+      {"canonical_name": "清水祖師", "aliases": ["祖師公", "蓬萊祖師"], "note": "清水祖师别名"},
+      {"canonical_name": "玄天上帝", "aliases": ["真武大帝", "玄武大帝", "北極大帝"], "note": "玄天上帝别名"},
+      {"canonical_name": "福德正神", "aliases": ["土地公", "土地神", "福德爺"], "note": "土地公别名"}
+    ]
+  },
+
+  "temple": {
+    "specific_temple_aliases": [
+      {"canonical_name": "天后宮", "aliases": ["媽祖廟", "天妃宮", "媽祖宮", "天后廟", "聖母廟", "順濟廟"], "note": "妈祖庙通称"},
+      {"canonical_name": "朝天閣", "aliases": ["朝天宮", "朝天阁"], "note": "朝天阁=朝天宫"},
+      {"canonical_name": "湄洲天后宮", "aliases": ["湄洲媽祖廟", "湄洲祖廟"], "note": "湄洲妈祖祖庙"},
+      {"canonical_name": "賢良港天后祖祠", "aliases": ["賢良港天后宮", "賢良港祖祠"], "note": "贤良港祖祠"},
+      {"canonical_name": "泉州天后宮", "aliases": ["泉州媽祖廟", "溫陵天后宮"], "note": "泉州天后宫"},
+      {"canonical_name": "文峰宮", "aliases": ["文峰天后宮", "文峰宮媽祖廟"], "note": "莆田文峰宫"}
+    ]
+  },
+
+  "location": {
+    "known_aliases": [
+      {"canonical_name": "福建", "aliases": ["閩", "閩省", "八閩", "閩中", "閩南", "閩北", "閩東"], "note": "福建简称"},
+      {"canonical_name": "莆田", "aliases": ["莆陽", "興化", "莆中", "莆"], "note": "莆田旧称"},
+      {"canonical_name": "泉州", "aliases": ["泉郡", "溫陵", "刺桐", "泉南", "泉"], "note": "泉州旧称"},
+      {"canonical_name": "漳州", "aliases": ["漳郡", "漳"], "note": "漳州简称"},
+      {"canonical_name": "廈門", "aliases": ["鷺島", "鷺江", "廈", "厦门"], "note": "厦门别名"},
+      {"canonical_name": "福州", "aliases": ["榕城", "榕", "閩都", "福省"], "note": "福州别名"},
+      {"canonical_name": "湄洲", "aliases": ["湄洲嶼", "湄洲島", "湄島"], "note": "湄洲岛"},
+      {"canonical_name": "臺灣", "aliases": ["台灣", "臺", "台", "東瀛", "臺灣府"], "note": "台湾"},
+      {"canonical_name": "浙江", "aliases": ["浙", "浙省", "兩浙"], "note": "浙江"},
+      {"canonical_name": "廣東", "aliases": ["粵", "粵省", "廣東省"], "note": "广东"},
+      {"canonical_name": "江蘇", "aliases": ["蘇", "江蘇省", "江南"], "note": "江苏"},
+      {"canonical_name": "山東", "aliases": ["魯", "山東省"], "note": "山东"},
+      {"canonical_name": "天津", "aliases": ["津", "津門", "天津衛"], "note": "天津"},
+      {"canonical_name": "北京", "aliases": ["京", "京師", "燕京", "北平"], "note": "北京"}
+    ]
+  },
+
+  "note": "跨卷消歧规则：DA/DL/BE 三卷共享同一套别名知识。主要消歧挑战是识别不同卷对同一实体的不同称呼。"
+}

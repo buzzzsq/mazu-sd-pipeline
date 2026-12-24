@@ -1,0 +1,662 @@
+{
+  "schema": {
+    "title": "CIDOC CRM Mapping Configuration",
+    "version": "1.0",
+    "created_at": "2026-06-05",
+    "target_crm_version": "7.1.3",
+    "description": "本地抽取 schema 与国际遗产标准 CIDOC CRM 之间的映射关系配置。映射在导出层完成，不反向修改本地 schema。",
+    "principle": "本地 schema 保持稳定，用于 LLM 抽取与人工审核；CIDOC CRM 用于后期语义发布与跨库互操作。二者通过本映射文件桥接，不互相耦合。",
+    "updated_at": "2026-10-15",
+    "implementation_profile": "completed-endpoints-20261015"
+  },
+  "namespace": {
+    "crm": "http://www.cidoc-crm.org/cidoc-crm/",
+    "ex": "http://mazu-sd.org/extension/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "owl": "http://www.w3.org/2002/07/owl#"
+  },
+  "entity_type_mapping": {
+    "description": "实体类型 → CIDOC CRM 类映射",
+    "mappings": [
+      {
+        "local_type": "Person",
+        "crm_class": "E21 Person",
+        "crm_superclass": "E1 CRM Entity",
+        "mapping_type": "direct",
+        "note": "Core type meaning"
+      },
+      {
+        "local_type": "Organization",
+        "crm_class": "E74 Group",
+        "crm_superclass": "E1 CRM Entity",
+        "mapping_type": "direct",
+        "note": "Core type meaning"
+      },
+      {
+        "local_type": "Location",
+        "crm_class": "E53 Place",
+        "mapping_type": "direct",
+        "note": "Core type meaning",
+        "crm_superclass": "E1 CRM Entity"
+      },
+      {
+        "local_type": "Event",
+        "crm_class": "E5 Event",
+        "crm_alternative": null,
+        "mapping_type": "direct",
+        "note": "Core type meaning",
+        "crm_superclass": "E1 CRM Entity"
+      },
+      {
+        "local_type": "Time",
+        "crm_class": "E41 Appellation",
+        "crm_alternative": null,
+        "mapping_type": "conditional",
+        "note": "Original Time expression is E41; event intervals auxiliary",
+        "crm_superclass": "E1 CRM Entity"
+      },
+      {
+        "local_type": "Artifact",
+        "crm_class": "E1 CRM Entity",
+        "crm_alternative": null,
+        "mapping_type": "conditional",
+        "note": "Existing artifact_type first: textual E73 or physical E22; lexical support only if explicit subtype is unrecognized; ambiguous kinds retain local class.",
+        "crm_superclass": "E1 CRM Entity"
+      },
+      {
+        "local_type": "Deity",
+        "crm_class": "E1 CRM Entity",
+        "crm_superclass": "E1 CRM Entity",
+        "mapping_type": "conditional",
+        "note": "No default biological person or place/physical/organization inference"
+      },
+      {
+        "local_type": "Temple",
+        "crm_class": "E1 CRM Entity",
+        "mapping_type": "conditional",
+        "note": "No default biological person or place/physical/organization inference",
+        "crm_superclass": "E1 CRM Entity"
+      },
+      {
+        "local_type": "HonorificTitle",
+        "crm_class": "E55 Type",
+        "crm_alternative": null,
+        "mapping_type": "direct",
+        "note": "Core type meaning",
+        "crm_superclass": "E1 CRM Entity"
+      },
+      {
+        "local_type": "Concept",
+        "crm_class": "E28 Conceptual Object",
+        "crm_alternative": null,
+        "mapping_type": "direct",
+        "note": "E28 baseline; E55 refinement only for explicit, source-supported classification.",
+        "crm_superclass": "E1 CRM Entity"
+      }
+    ]
+  },
+  "relation_mapping": {
+    "description": "关系谓词 → CIDOC CRM 属性或事件化模式映射",
+    "mappings": [
+      {
+        "local_predicate": "Occurred_At",
+        "direction": "空间：事件 E4 → P7 → 地点 E53；明确在建筑或其他物理对象上／内发生：E4 → P8 → E18。Temple按所指使用场所或建筑分面。",
+        "crm_property": "空间：事件 E4 → P7 → 地点 E53；明确在建筑或其他物理对象上／内发生：E4 → P8 → E18。Temple按所指使用场所或建筑分面。",
+        "crm_domain": "See applicable semantic pattern",
+        "crm_range": "See applicable semantic pattern",
+        "mapping_type": "conditional",
+        "note": "直接或分面映射。 器物宾语若确为活动发生的物理场所，可用P8，不必一律退回本地。保留发生地点含义，不改成受封对象、受赠对象或参与机构所在地。",
+        "source_endpoint_scope": "Occurred_At 事件 → 地点／庙宇；现存器物宾语须核查",
+        "implemented_modes": {
+          "direct": 619,
+          "auxiliary": 365,
+          "local_extension": 1
+        },
+        "source_records": 985,
+        "crm_expressed_records": 984
+      },
+      {
+        "local_predicate": "Occurred_On",
+        "direction": "常规：事件 E2 → P4 → 时间区间 E52。器物端点若时间明确修饰其创作或制作，则复用／生成相应E65或E12活动，再以P4连接时间区间。",
+        "crm_property": "常规：事件 E2 → P4 → 时间区间 E52。器物端点若时间明确修饰其创作或制作，则复用／生成相应E65或E12活动，再以P4连接时间区间。",
+        "crm_domain": "See applicable semantic pattern",
+        "crm_range": "See applicable semantic pattern",
+        "mapping_type": "conditional",
+        "note": "通过时间区间映射。 E41原时间表述与E52区间保持联系，不要求精确公历日期。器物本身不接P4；不能仅凭一个日期决定它是制作、题写、刊印或修复时间。时间→事件的历史组合须核实方向。",
+        "source_endpoint_scope": "Occurred_On 事件 → 时间；现存器物 → 时间须核查",
+        "implemented_modes": {
+          "auxiliary": 2183,
+          "local_extension": 1
+        },
+        "source_records": 2184,
+        "crm_expressed_records": 2183
+      },
+      {
+        "local_predicate": "Located_In",
+        "direction": "物理对象：E18 → P53 → E53；空间包含：E53 → P89 → E53；事件发生地：E4 → P7 → E53；机构稳定驻地：E39 → P74 → E53。庙宇空间端点使用场所分面；明确建筑定位时可用建筑分面接P53。",
+        "crm_property": "物理对象：E18 → P53 → E53；空间包含：E53 → P89 → E53；事件发生地：E4 → P7 → E53；机构稳定驻地：E39 → P74 → E53。庙宇空间端点使用场所分面；明确建筑定位时可用建筑分面接P53。",
+        "crm_domain": "See applicable semantic pattern",
+        "crm_range": "See applicable semantic pattern",
+        "mapping_type": "conditional",
+        "note": "按已有主语类型和关系含义映射。 机构分支补用P74，但临时出现不等于驻地。P89仅为空间包含；相对方位不能直接套用。物理容器作为宾语时，只有其内部空间确为所指才使用E53空间分面。",
+        "source_endpoint_scope": "Located_In 器物／地点／机构／事件／庙宇 → 地点／庙宇",
+        "implemented_modes": {
+          "auxiliary": 1752,
+          "direct": 299,
+          "local_extension": 152
+        },
+        "source_records": 2203,
+        "crm_expressed_records": 2051
+      },
+      {
+        "local_predicate": "Precedes",
+        "direction": "前者结束不晚于后者开始：E2 → P182 → E2；明确严格早于：E2 → P183 → E2；明确起点先后：E2 → P176 → E2。Time端点使用对应E52时间区间。",
+        "crm_property": "前者结束不晚于后者开始：E2 → P182 → E2；明确严格早于：E2 → P183 → E2；明确起点先后：E2 → P176 → E2。Time端点使用对应E52时间区间。",
+        "crm_domain": "See applicable semantic pattern",
+        "crm_range": "See applicable semantic pattern",
+        "mapping_type": "local_extension",
+        "note": "统一时间先后规则。 覆盖事件—事件、时间—时间及混合端点，不将E41时间名称直接接入。原关系只说笼统先于时，不擅自升级为严格不重叠；不确定边界不靠文本叙述顺序补出。",
+        "source_endpoint_scope": "Precedes 事件／时间 → 事件／时间",
+        "implemented_modes": {
+          "local_extension": 298,
+          "direct": 6
+        },
+        "source_records": 304,
+        "crm_expressed_records": 6
+      },
+      {
+        "local_predicate": "Depicts",
+        "direction": "物理视觉对象：E24 → P62 → E1；视觉内容：E36 → P138 → E1；载体与视觉内容可用E24 → P65 → E36连接。",
+        "crm_property": "物理视觉对象：E24 → P62 → E1；视觉内容：E36 → P138 → E1；载体与视觉内容可用E24 → P65 → E36连接。",
+        "crm_domain": "See applicable semantic pattern",
+        "crm_range": "See applicable semantic pattern",
+        "mapping_type": "conditional",
+        "note": "按物理对象和视觉内容映射。 被描绘对象保持不变；神祇无需改成人物。已有图像类型足以决定分支时直接使用，不把普通文字记载当作视觉描绘。",
+        "source_endpoint_scope": "Depicts 器物／图像内容 → 事件／神祇／人物／概念",
+        "implemented_modes": {
+          "local_extension": 17,
+          "direct": 2
+        },
+        "source_records": 19,
+        "crm_expressed_records": 2
+      },
+      {
+        "local_predicate": "Recorded_In",
+        "direction": "文献记载：文献内容 E31 → P70 → 被记载实体 E1；一般指涉：内容 E89 → P67 → E1。文献实物先以E18 → P128 → 文献内容 E31联系内容分面。",
+        "crm_property_primary": "P67 refers to",
+        "crm_property_alternative": null,
+        "crm_domain": "See applicable semantic pattern",
+        "crm_range": "See applicable semantic pattern",
+        "mapping_type": "conditional",
+        "note": "反向P70为主，P67补充。 不需要拆分源谓词；依据既有文献类型确定分支。E31要求具有文献记载性质，不能把任意文字自动改成文献。若实际是题字与载体或文本收录，应核实该记录，不把物理承载直接解释为内容指涉。",
+        "crm_property": "文献记载：文献内容 E31 → P70 → 被记载实体 E1；一般指涉：内容 E89 → P67 → E1。文献实物先以E18 → P128 → 文献内容 E31联系内容分面。",
+        "source_endpoint_scope": "Recorded_In 事件／人物／神祇／器物／地点／庙宇 → 文献类器物",
+        "implemented_modes": {
+          "direct_reverse": 315,
+          "auxiliary": 85,
+          "local_extension": 15
+        },
+        "source_records": 415,
+        "crm_expressed_records": 400
+      },
+      {
+        "local_predicate": "Participated_In",
+        "direction": "人物、机构：事件 E5 → P11 → 行动者 E39。明确代表参与团体的庙宇端点，可经组织分面E74使用同一路径。神祇分支保留本地。",
+        "crm_property": "人物、机构：事件 E5 → P11 → 行动者 E39。明确代表参与团体的庙宇端点，可经组织分面E74使用同一路径。神祇分支保留本地。",
+        "crm_domain": "See applicable semantic pattern",
+        "crm_range": "See applicable semantic pattern",
+        "mapping_type": "conditional",
+        "note": "人物、机构反向映射。 参与者和事件保持。Temple只在确实指庙务团体时生成组织分面；不把建筑或神祇强制改成行动者。历史倒向组合须先核实方向，不能机械翻转。",
+        "source_endpoint_scope": "Participated_In 人物／机构／神祇 → 事件",
+        "implemented_modes": {
+          "local_extension": 194,
+          "direct_reverse": 3230
+        },
+        "source_records": 3424,
+        "crm_expressed_records": 3230
+      },
+      {
+        "local_predicate": "Authored_By",
+        "direction": "创作活动 E65 → P94 → 作品内容 E28；同一活动→ P14 → 作者／编者 E39。物理作品经载体 E18 → P128 → 内容 E90联系内容分面。明确代表作者团体的庙宇，可使用有依据的E74组织分面。",
+        "crm_pattern": "conditional_eventification",
+        "crm_event_class": "E65 Creation",
+        "crm_event_property": "P14 carried out by",
+        "crm_event_result": "P94 has created",
+        "mapping_type": "conditional",
+        "note": "展开统一创作路径。 可概括作者、编者等内容形成贡献，不自动表示唯一作者。庙宇作为作品主语时，须确认实际所指是否为题刻、碑文等内容；不把建筑直接当作概念创作成果，也不自动把庙宇作者关系解释成营建责任。",
+        "crm_property": "创作活动 E65 → P94 → 作品内容 E28；同一活动→ P14 → 作者／编者 E39。物理作品经载体 E18 → P128 → 内容 E90联系内容分面。明确代表作者团体的庙宇，可使用有依据的E74组织分面。",
+        "crm_domain": "See applicable semantic pattern",
+        "crm_range": "See applicable semantic pattern",
+        "source_endpoint_scope": "Authored_By 作品 → 人物／机构；庙宇端点须核查",
+        "implemented_modes": {
+          "eventification": 1292
+        },
+        "source_records": 1292,
+        "crm_expressed_records": 1292
+      },
+      {
+        "local_predicate": "Commissioned_By",
+        "direction": "活动主语：E7 → P14 → 委托方 E39。内容作品：E65 → P94 → E28并→ P14 → 委托方；实物／建筑：E12 → P108 → E24并→ P14 → 委托方，或复用已知修缮等活动。",
+        "crm_pattern": "local_extension",
+        "crm_event_class": null,
+        "crm_event_property": null,
+        "mapping_type": "conditional",
+        "note": "补全活动与成果主语。 P14允许主动参与并承担因果或法律责任，不要求亲自执行。仅知下令而不知实施时，表示下令／委托活动，不用P94或P108断言成果已经产生。庙宇建筑分面须有事实依据。",
+        "crm_property": "活动主语：E7 → P14 → 委托方 E39。内容作品：E65 → P94 → E28并→ P14 → 委托方；实物／建筑：E12 → P108 → E24并→ P14 → 委托方，或复用已知修缮等活动。",
+        "crm_domain": "See applicable semantic pattern",
+        "crm_range": "See applicable semantic pattern",
+        "source_endpoint_scope": "Commissioned_By 事件／器物／庙宇 → 人物／机构",
+        "implemented_modes": {
+          "direct": 75,
+          "eventification": 32,
+          "local_extension": 82
+        },
+        "source_records": 189,
+        "crm_expressed_records": 107
+      },
+      {
+        "local_predicate": "Sponsored_By",
+        "direction": "活动主语：符合主动支持及责任含义时E7 → P14 → E39。内容形成：E65 → P94 → E28并→ P14 → 资助方；实物制作／营建：E12 → P108 → E24并→ P14 → 资助方。修缮等已有活动按其实际性质复用。",
+        "crm_pattern": "local_extension",
+        "crm_event_class": null,
+        "crm_event_property": null,
+        "mapping_type": "local_extension",
+        "note": "补全成果主语路径。 资助方不必亲自执行；须对相应活动具有主动或法律责任。P14为较宽责任表达，由Sponsored_By保留资助角色。未知活动不自动当成新制作，不因只有落款就认定出资。",
+        "crm_property": "活动主语：符合主动支持及责任含义时E7 → P14 → E39。内容形成：E65 → P94 → E28并→ P14 → 资助方；实物制作／营建：E12 → P108 → E24并→ P14 → 资助方。修缮等已有活动按其实际性质复用。",
+        "crm_domain": "See applicable semantic pattern",
+        "crm_range": "See applicable semantic pattern",
+        "source_endpoint_scope": "Sponsored_By 事件／器物／庙宇 → 人物／机构",
+        "implemented_modes": {
+          "direct": 12,
+          "local_extension": 204,
+          "eventification": 13
+        },
+        "source_records": 229,
+        "crm_expressed_records": 25
+      },
+      {
+        "local_predicate": "Awarded_To",
+        "direction": "封号作主语：建立／复用授封 E13，以P140 → 受封者 E1、P141 → 实际所授封号 E1、P177 → 赋值关系类型 E55。事件作主语：复用该授封事件；已知封号才接P141。",
+        "crm_pattern": "conditional_eventification",
+        "crm_event_class": "E13 Attribute Assignment",
+        "crm_event_properties": [
+          {
+            "property": "P141 assigned",
+            "role": "Assigned title"
+          },
+          {
+            "property": "P140 assigned attribute to",
+            "role": "Recipient"
+          }
+        ],
+        "mapping_type": "conditional",
+        "note": "两种主语和两类受封对象均覆盖。 P177描述的方向是“受封者→所授封号”，与源Awarded_To方向相反，使用相应关系类型。封号可采用E55分类建模，但不是P141的强制值域。P2仅为额外分类，不代替授封。未记载的称号、授封者和日期不补造。",
+        "crm_property": "封号作主语：建立／复用授封 E13，以P140 → 受封者 E1、P141 → 实际所授封号 E1、P177 → 赋值关系类型 E55。事件作主语：复用该授封事件；已知封号才接P141。",
+        "crm_domain": "See applicable semantic pattern",
+        "crm_range": "See applicable semantic pattern",
+        "source_endpoint_scope": "Awarded_To 封号／授封事件 → 神祇／人物",
+        "implemented_modes": {
+          "combined": 166,
+          "local_extension": 38,
+          "eventification": 33
+        },
+        "source_records": 237,
+        "crm_expressed_records": 199
+      },
+      {
+        "local_predicate": "Issued_By",
+        "direction": "颁布事件：E7 → P14 → 颁布者 E39；封号：对应授封／赋值活动E13 → P141 → 封号并→ P14 → 颁布者；文书：对应颁布活动E7 → P16 → 实际使用的文书 E70并→ P14 → 颁布者。文书内容与载体按需以P128连接。",
+        "crm_pattern": "local_extension",
+        "crm_event_class": null,
+        "crm_event_property": null,
+        "mapping_type": "conditional",
+        "note": "补全封号，并明确文书路径。 P16只在颁布活动确实使用该文书时采用，不表示创作了文书。封号不是文书；文书不是活动；颁布者不是自动的作者。奉谕、转达和实际颁布责任按源定义区分，不仅凭共现关联。 封号受封者可由同来源既有Awarded_To关系唯一补齐时使用E13；未知时用E7/P16表达封号的颁布，不虚构受封者。",
+        "crm_property": "颁布事件：E7 → P14 → 颁布者 E39；封号：对应授封／赋值活动E13 → P141 → 封号并→ P14 → 颁布者；文书：对应颁布活动E7 → P16 → 实际使用的文书 E70并→ P14 → 颁布者。文书内容与载体按需以P128连接。",
+        "crm_domain": "See applicable semantic pattern",
+        "crm_range": "See applicable semantic pattern",
+        "source_endpoint_scope": "Issued_By 封号／颁布事件 → 人物／机构；文书分支作为既有文书记录的处理规则",
+        "implemented_modes": {
+          "direct": 71,
+          "local_extension": 42,
+          "eventification": 16
+        },
+        "source_records": 129,
+        "crm_expressed_records": 87
+      },
+      {
+        "local_predicate": "Dedicated_To",
+        "crm_pattern": "local_extension",
+        "crm_event_class": null,
+        "mapping_type": "local_extension",
+        "phase": "phase2",
+        "note": "确无通用等价属性的部分保留本地。 神祇、人物作为奉献对象保持；不以所有权、参与或用途关系替换。无需为了获得一条CRM路径虚构财产转移或仪式。",
+        "crm_property": "保留本地Dedicated_To。已有真实奉献活动时，可按事实附加其CRM类型、地点、时间和行动者信息，但这些信息不单独视为奉献对象关系的替代。",
+        "direction": "保留本地Dedicated_To。已有真实奉献活动时，可按事实附加其CRM类型、地点、时间和行动者信息，但这些信息不单独视为奉献对象关系的替代。",
+        "crm_domain": "See applicable semantic pattern",
+        "crm_range": "See applicable semantic pattern",
+        "source_endpoint_scope": "Dedicated_To 器物／活动／庙宇 → 神祇／人物",
+        "implemented_modes": {
+          "local_extension": 499
+        },
+        "source_records": 499,
+        "crm_expressed_records": 0
+      },
+      {
+        "local_predicate": "Venerated_In",
+        "crm_pattern": "local_extension",
+        "crm_event_class": null,
+        "mapping_type": "local_extension",
+        "phase": "phase2",
+        "note": "保持崇奉对象与崇奉空间／载体的关系。 仅有P7并未连接受崇奉者，不能算完整替代。供奉载体不自动变地点；不把崇奉解释成神祇居住或实物安置。",
+        "crm_property": "保留本地Venerated_In；明确场所可使用E53分面。原文明示祭祀活动时，可附加E7 → P7 → E53等真实活动信息。",
+        "direction": "保留本地Venerated_In；明确场所可使用E53分面。原文明示祭祀活动时，可附加E7 → P7 → E53等真实活动信息。",
+        "crm_domain": "See applicable semantic pattern",
+        "crm_range": "See applicable semantic pattern",
+        "source_endpoint_scope": "Venerated_In 神祇／受崇奉人物 → 庙宇／供奉载体；现存地点分支",
+        "implemented_modes": {
+          "local_extension": 217
+        },
+        "source_records": 217,
+        "crm_expressed_records": 0
+      },
+      {
+        "local_predicate": "Enshrined_At",
+        "crm_pattern": "local_extension",
+        "crm_event_class": null,
+        "mapping_type": "local_extension",
+        "phase": "phase2",
+        "note": "可物理定位的分支进行映射。 不为神祇自动生成神像，也不把被奉祀人物直接当作其遗体或神位。P53只保留物理安置投影，原奉安含义仍保留。",
+        "crm_property": "神祇及受奉祀人物的奉安关系保留本地；若主语明确为物理神像／神位：E18 → P53 → E53，庙宇或容器的实际内部空间可作地点分面。",
+        "direction": "神祇及受奉祀人物的奉安关系保留本地；若主语明确为物理神像／神位：E18 → P53 → E53，庙宇或容器的实际内部空间可作地点分面。",
+        "crm_domain": "See applicable semantic pattern",
+        "crm_range": "See applicable semantic pattern",
+        "source_endpoint_scope": "Enshrined_At 神祇／受奉祀人物 → 器物／地点／庙宇；现存物理神像分支",
+        "implemented_modes": {
+          "local_extension": 75
+        },
+        "source_records": 75,
+        "crm_expressed_records": 0
+      },
+      {
+        "local_predicate": "Apotheosized_As",
+        "direction": "保留本地Apotheosized_As。有明确神格化认定活动时，可另建合适的属性认定记录，但须明确所认定的关系，不把E13本身当作已解决人物与神祇的全部对应。",
+        "crm_pattern": "local_extension",
+        "crm_event_class": null,
+        "mapping_type": "local_extension",
+        "note": "保持人物与神祇的联系。 不合并两端节点，不把神祇宾语强制改成E55；仅有姓名或身份说明不足以证明一次神格化活动。",
+        "crm_property": "保留本地Apotheosized_As。有明确神格化认定活动时，可另建合适的属性认定记录，但须明确所认定的关系，不把E13本身当作已解决人物与神祇的全部对应。",
+        "crm_domain": "See applicable semantic pattern",
+        "crm_range": "See applicable semantic pattern",
+        "source_endpoint_scope": "Apotheosized_As 人物 → 神祇",
+        "implemented_modes": {
+          "local_extension": 1
+        },
+        "source_records": 1,
+        "crm_expressed_records": 0
+      },
+      {
+        "local_predicate": "Has_Divine_Function",
+        "crm_property": "明确为类别判断时：神祇 E1 → P2 → 神祇类别 E55；职掌、能力、救助效果等非分类职能保留本地。",
+        "mapping_type": "conditional",
+        "note": "分类分支可以映射，具体职能不强制分类。 “水神”等明确类别可附加P2，不要求拆出新的源谓词；P2只保留分类投影，不能据此声称表达了全部司职关系。",
+        "direction": "明确为类别判断时：神祇 E1 → P2 → 神祇类别 E55；职掌、能力、救助效果等非分类职能保留本地。",
+        "crm_domain": "See applicable semantic pattern",
+        "crm_range": "See applicable semantic pattern",
+        "source_endpoint_scope": "Has_Divine_Function 神祇 → 职能Concept",
+        "implemented_modes": {
+          "local_extension": 43,
+          "combined": 3
+        },
+        "source_records": 46,
+        "crm_expressed_records": 3
+      },
+      {
+        "local_predicate": "Has_Function",
+        "crm_property": "器物或有依据的庙宇建筑：实际用途E70 → P101 → E55；预期用途E71 → P103 → E55。明确为用途类型的Concept采用E55分面；机构职责、神祇职能及其他非物件用途保留本地。",
+        "mapping_type": "conditional",
+        "note": "补全庙宇、机构和神祇分支。 P101与P103分别处理实际、预期用途；不把任意Concept当用途类型。机构E74不能直接套物件用途属性；“例入祀典”等制度资格也不自动是物件用途。",
+        "direction": "器物或有依据的庙宇建筑：实际用途E70 → P101 → E55；预期用途E71 → P103 → E55。明确为用途类型的Concept采用E55分面；机构职责、神祇职能及其他非物件用途保留本地。",
+        "crm_domain": "See applicable semantic pattern",
+        "crm_range": "See applicable semantic pattern",
+        "source_endpoint_scope": "Has_Function 器物／机构／神祇／庙宇 → 功能Concept",
+        "implemented_modes": {
+          "local_extension": 1
+        },
+        "source_records": 1,
+        "crm_expressed_records": 0
+      },
+      {
+        "local_predicate": "Based_In",
+        "crm_property": "人物、机构：E39 → P74 → E53；庙宇宾语使用场所分面。明确代表组织的庙宇主语，可经组织分面采用同一路径。神祇的信仰驻地保留本地。",
+        "crm_alternative": "ex:Based_In",
+        "mapping_type": "conditional",
+        "note": "补全地点与庙宇分支。 P74允许当前或曾经住所及稳定据点；不把一次出现地、籍贯或神祇崇奉地统一当成现实居所。",
+        "direction": "人物、机构：E39 → P74 → E53；庙宇宾语使用场所分面。明确代表组织的庙宇主语，可经组织分面采用同一路径。神祇的信仰驻地保留本地。",
+        "crm_domain": "See applicable semantic pattern",
+        "crm_range": "See applicable semantic pattern",
+        "source_endpoint_scope": "Based_In 人物／机构／神祇 → 地点／庙宇",
+        "implemented_modes": {
+          "local_extension": 330,
+          "direct": 31
+        },
+        "source_records": 361,
+        "crm_expressed_records": 31
+      },
+      {
+        "local_predicate": "Affiliated_With",
+        "crm_property": "成员或组织组成：所属机构 E74 → P107 → 人物／机构 E39；确为稳定驻地的地点分支：E39 → P74 → E53；庙宇指组织时使用E74分面，指驻地时使用E53分面。",
+        "mapping_type": "conditional",
+        "note": "按端点角色完成映射。 P107允许机构成为机构成员，不限人物。明确组织隶属不另加不必要的关键词门槛。地点不是机构；籍贯、管辖和驻地也不等价。无法从既有字段确定具体分支时，不猜测地补类。",
+        "direction": "成员或组织组成：所属机构 E74 → P107 → 人物／机构 E39；确为稳定驻地的地点分支：E39 → P74 → E53；庙宇指组织时使用E74分面，指驻地时使用E53分面。",
+        "crm_domain": "See applicable semantic pattern",
+        "crm_range": "See applicable semantic pattern",
+        "source_endpoint_scope": "Affiliated_With 人物／机构 → 机构／地点／庙宇",
+        "implemented_modes": {
+          "direct_reverse": 183,
+          "local_extension": 187,
+          "auxiliary": 6,
+          "direct": 8
+        },
+        "source_records": 384,
+        "crm_expressed_records": 197
+      },
+      {
+        "local_predicate": "Passed_Through",
+        "crm_pattern": "local_extension",
+        "mapping_type": "local_extension",
+        "note": "补全人物、组织和事件分支。 人物的物理移动可用E9；P25表达被移动对象，主动角色由原关系及适用的参与表达保留。组织不直接接P25，团体行经也不自动等于团体组织了行程。神祇不强制当物理对象；无合适路径时保留本地。",
+        "crm_property": "行经事件：E4 → P7 → E53；物理移动者：移动 E9 → P25 → 移动对象 E19及→ P7 → 行经地点 E53；确有团体集体行经活动时，可由E9 → P11 → 团体 E74联系组织。庙宇宾语用场所分面。",
+        "direction": "行经事件：E4 → P7 → E53；物理移动者：移动 E9 → P25 → 移动对象 E19及→ P7 → 行经地点 E53；确有团体集体行经活动时，可由E9 → P11 → 团体 E74联系组织。庙宇宾语用场所分面。",
+        "crm_domain": "See applicable semantic pattern",
+        "crm_range": "See applicable semantic pattern",
+        "source_endpoint_scope": "Passed_Through 人物／机构／神祇／事件 → 地点／庙宇",
+        "implemented_modes": {
+          "direct": 9,
+          "eventification": 36,
+          "auxiliary": 2,
+          "local_extension": 2
+        },
+        "source_records": 49,
+        "crm_expressed_records": 47
+      },
+      {
+        "local_predicate": "Split_From",
+        "crm_pattern": "local_extension",
+        "mapping_type": "local_extension",
+        "note": "保持前者由后者分化的方向。 分灵、分庙和物理变化不是同一事实；不通用套E81，也不把庙宇自动视为组织。",
+        "crm_property": "保留本地Split_From。若另外明确记载制作或组织形成活动，可按真实事实增加相应CRM活动，但这些活动不自动替代分化渊源。",
+        "direction": "保留本地Split_From。若另外明确记载制作或组织形成活动，可按真实事实增加相应CRM活动，但这些活动不自动替代分化渊源。",
+        "crm_domain": "See applicable semantic pattern",
+        "crm_range": "See applicable semantic pattern",
+        "source_endpoint_scope": "Split_From 器物／神祇 → 器物／神祇；现存庙宇 → 庙宇",
+        "implemented_modes": {
+          "local_extension": 16
+        },
+        "source_records": 16,
+        "crm_expressed_records": 0
+      },
+      {
+        "local_predicate": "Accompanied_By",
+        "crm_pattern": "local_extension",
+        "mapping_type": "local_extension",
+        "note": "保持广义伴随出现。 不统一改成行动陪同或共同参加事件，也不把神祇强制作为现实行动者。",
+        "crm_property": "保留本地Accompanied_By。已有共同事件可另附适用的CRM参与信息，但不将参与集合当作伴随关系的等价替代。",
+        "direction": "保留本地Accompanied_By。已有共同事件可另附适用的CRM参与信息，但不将参与集合当作伴随关系的等价替代。",
+        "crm_domain": "See applicable semantic pattern",
+        "crm_range": "See applicable semantic pattern",
+        "source_endpoint_scope": "Accompanied_By 人物／神祇 → 人物／神祇",
+        "implemented_modes": {
+          "local_extension": 20
+        },
+        "source_records": 20,
+        "crm_expressed_records": 0
+      }
+    ]
+  },
+  "eventification_rules": {
+    "description": "事件化建模规则：将本地简单三元组转为 CIDOC CRM 事件结构。",
+    "explanation": "CIDOC CRM 是以事件为中心的模型。本地 schema 中的一些关系（如封赠、创作）需要展开为事件，将执行者、时间、地点、结果等统一挂载到事件节点下。",
+    "comparison_example": {
+      "local_triple": {
+        "subject": "封靈惠妃",
+        "predicate": "Awarded_To",
+        "object": "妈祖"
+      },
+      "crm_eventification": {
+        "event_type": "E13 Attribute Assignment",
+        "event_label": "封赠事件",
+        "properties": [
+          {
+            "predicate": "P141 assigned",
+            "value": "靈惠妃",
+            "role": "封号"
+          },
+          {
+            "predicate": "P140 assigned attribute to",
+            "value": "妈祖",
+            "role": "被授予者"
+          }
+        ]
+      }
+    },
+    "rules": {
+      "award_and_issue": {
+        "trigger_predicates": [
+          "Awarded_To"
+        ],
+        "event_class": "E13 Attribute Assignment",
+        "pattern": "Conditional source-supported pattern",
+        "note": "Apply only the semantic conditions in relation_mapping; unsupported assertions retain local predicates."
+      },
+      "creation_and_commission": {
+        "trigger_predicates": [
+          "Authored_By"
+        ],
+        "event_class": "E65 Creation",
+        "pattern": "Conditional source-supported pattern",
+        "note": "Apply only the semantic conditions in relation_mapping; unsupported assertions retain local predicates."
+      },
+      "religious_ritual": {
+        "trigger_predicates": [],
+        "event_class": "Local extension",
+        "pattern": "Conditional source-supported pattern",
+        "note": "Apply only the semantic conditions in relation_mapping; unsupported assertions retain local predicates."
+      },
+      "apotheosis": {
+        "trigger_predicates": [],
+        "event_class": "Local extension",
+        "pattern": "Conditional source-supported pattern",
+        "note": "Apply only the semantic conditions in relation_mapping; unsupported assertions retain local predicates."
+      }
+    }
+  },
+  "local_extensions": {
+    "description": "妈祖文化特有本地扩展，在 CIDOC CRM 中无直接等价概念，建议保留在 ex: 命名空间下。",
+    "class_extensions": [
+      {
+        "local_class": "ex:Deity",
+        "superclass": "crm:E1 CRM Entity",
+        "deprecated": false,
+        "note": "Deity retains a local class; no default biological Person identity is assumed."
+      }
+    ],
+    "property_extensions": [
+      {
+        "local_property": "ex:Dedicated_To",
+        "note": "奉献关系：某物或活动奉献给某神或某人"
+      },
+      {
+        "local_property": "ex:Venerated_In",
+        "note": "崇奉关系：某神或某人受崇奉于某物或空间"
+      },
+      {
+        "local_property": "ex:Enshrined_At",
+        "note": "供奉关系：某神或某人供奉于某地或物"
+      },
+      {
+        "local_property": "ex:Has_Divine_Function",
+        "note": "神职功能：护航、济漕、庇民等妈祖文化特有功能"
+      },
+      {
+        "local_property": "ex:Passed_Through",
+        "note": "经过路径：经过某地的路径关系"
+      },
+      {
+        "local_property": "ex:Split_From",
+        "note": "分化关系：从某实体分化而来（文本版本、神祇称谓等）"
+      },
+      {
+        "local_property": "ex:Accompanied_By",
+        "note": "伴随关系"
+      },
+      {
+        "local_property": "ex:Apotheosized_As",
+        "note": "神格化关系：人被神格化为某神"
+      }
+    ]
+  },
+  "phase_recommendation": {
+    "description": "Semantic mapping conditions",
+    "phases": [
+      {
+        "phase": 1,
+        "name": "最小可用映射",
+        "scope": "Person/Organization/Location/Event/Time + Occurred_At/Occurred_On/Located_In/Precedes/Depicts/Recorded_In",
+        "output": "本映射配置文件 + 简单的 CRM 导出脚本",
+        "note": "CRM patterns require source-supported semantics and valid domain/range; otherwise use local predicates."
+      },
+      {
+        "phase": 2,
+        "name": "Artifact 细化",
+        "scope": "区分 Artifact 的文本类与物质类，改进 Authored_By/Recorded_In 对齐",
+        "output": "更精确的映射规则",
+        "note": "CRM patterns require source-supported semantics and valid domain/range; otherwise use local predicates."
+      },
+      {
+        "phase": 3,
+        "name": "宗教语义事件化",
+        "scope": "Dedicated_To/Venerated_In/Enshrined_At/Awarded_To/Issued_By/Apotheosized_As 转为类型化事件",
+        "output": "完整的 CIDOC CRM 兼容表达",
+        "note": "CRM patterns require source-supported semantics and valid domain/range; otherwise use local predicates."
+      }
+    ]
+  },
+  "mapping_policy": {
+    "retain_all_local_assertions": true,
+    "prefer_supported_crm_paths": true,
+    "no_unsupported_endpoint_retyping": true,
+    "coverage_is_not_semantic_equivalence": true,
+    "time_era_conversion": false,
+    "classification_unit": "source_relation_record",
+    "predicate_category_membership_may_overlap": true
+  },
+  "coverage_summary": {
+    "core_entities": 19136,
+    "source_relations": 13279,
+    "source_relations_with_crm_expression": 10844,
+    "source_relations_only_local": 2435,
+    "rdf_triples": 357848,
+    "coverage_includes_broader_or_partial_expressions": true
+  }
+}

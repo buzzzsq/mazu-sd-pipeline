@@ -1,0 +1,19 @@
+{
+  "schema_version": "20260611",
+  "provider": "deepseek",
+  "model": "deepseek-v4-pro",
+  "base_url": "https://api.deepseek.com",
+  "temperature": 0,
+  "top_p": 1,
+  "max_output_tokens": 4096,
+  "timeout": 120,
+  "max_retries": 3,
+  "retry_sleep": 10,
+  "stream": false,
+  "disable_thinking": true,
+  "batch_size": 5,
+  "max_context_per_entity": 3,
+  "context_char_limit": 400,
+  "delay_between_batches": 2,
+  "note": "DL 对联消歧 LLM 配置。与 BE 共用相同 API 配置。batch_size 建议 3~8。"
+}

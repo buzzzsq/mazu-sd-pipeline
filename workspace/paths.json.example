@@ -1,0 +1,15 @@
+{
+  "_说明": "把本文件复制为 <工作根>/paths.json 并按需修改。只列需要改的键，未列的走 src/common/paths.py 的 DEFAULTS。值可为相对工作根的路径（/ 分隔）或绝对路径。",
+
+  "_阶段目录": "",
+  "extraction": "extraction",
+  "volume_disambiguation": "volume_disambiguation",
+  "cross_volume": "cross_volume",
+  "unified_graph": "unified_graph",
+  "annotation": "annotation",
+  "application": "application",
+  "release": "release",
+
+  "_示例_把某卷的消歧数据放到别处": "",
+  "volume_disambiguation.BE.aligned": "D:/mazu_stages/volume_disambiguation/BE/aligned"
+}

@@ -1,0 +1,246 @@
+{
+  "schema_version": "2.0",
+  "description": "实体消歧别名规则词典 — 仅用于候选对生成，不自动合并",
+  "created": "2026-06-09",
+
+  "deity": {
+    "description": "神祇别名规则：known_alias 为确定性别名映射；pattern 为模式匹配规则",
+    "known_aliases": [
+      {
+        "canonical_name": "媽祖",
+        "canonical_id": "CD_MAZU_0017",
+        "aliases": [
+          "天后", "天妃", "天后聖母", "靈惠妃", "聖妃",
+          "泉州神女", "天妃林氏", "護國明著天妃",
+          "護國庇民廣濟明著天妃林氏", "妙靈昭應天妃林氏",
+          "昭孝纯正聖妃林氏", "海神天妃", "天妃神",
+          "天后海神", "天后神像", "北港媽祖", "天后之神",
+          "林氏", "妃", "神妃", "江妃", "月妃", "聖神"
+        ],
+        "note": "妈祖在不同朝代受封的不同称号及描述性称呼"
+      },
+      {
+        "canonical_name": "金將軍",
+        "canonical_id": "CD_MAZU_0078",
+        "aliases": ["金", "金王"],
+        "note": "妈祖配祀神——金将军（千里眼）"
+      },
+      {
+        "canonical_name": "柳將軍",
+        "canonical_id": "CD_MAZU_0079",
+        "aliases": ["柳", "柳王"],
+        "note": "妈祖配祀神——柳将军（顺风耳）"
+      },
+      {
+        "canonical_name": "金龍四大王",
+        "canonical_id": "CD_MAZU_0064",
+        "aliases": ["黄河金龍四大王"],
+        "note": "黄河水神"
+      },
+      {
+        "canonical_name": "黄大王",
+        "canonical_id": "CD_MAZU_0063",
+        "aliases": ["靈佑襄濟黄大王"],
+        "note": "黄河水神"
+      },
+      {
+        "canonical_name": "陳尚書",
+        "canonical_id": "CD_MAZU_0055",
+        "aliases": ["尚書", "陳尚書公"],
+        "note": "妈祖配祀神——陈尚书"
+      },
+      {
+        "canonical_name": "風伯",
+        "canonical_id": "CD_MAZU_0021",
+        "aliases": ["風神"],
+        "note": "风神的不同称谓"
+      },
+      {
+        "canonical_name": "拏公",
+        "canonical_id": "CD_MAZU_0067",
+        "aliases": ["拿公"],
+        "note": "水神，同音异写"
+      },
+      {
+        "canonical_name": "禹王",
+        "canonical_id": "CD_MAZU_0052",
+        "aliases": ["夏禹王"],
+        "note": "大禹"
+      },
+      {
+        "canonical_name": "順風耳",
+        "canonical_id": "CD_MAZU_0077",
+        "aliases": ["顺风耳"],
+        "note": "妈祖配祀神，与千里眼为二神将"
+      }
+    ],
+    "containment_rules": [
+      {
+        "description": "A名称中包含B名称且B为可识别的神名",
+        "examples": ["北港媽祖 包含 媽祖", "黄河金龍四大王 包含 金龍四大王"]
+      },
+      {
+        "description": "复合描述（含顿号/、分隔多个神名）需谨慎处理",
+        "examples": ["金、柳二神將 对应 金將軍+柳將軍", "如敕封黄河、運河、洞庭湖等神"]
+      }
+    ]
+  },
+
+  "temple": {
+    "description": "宫庙别名规则。注意：同名庙（如天后宫）在不同地点是不同实体，仅合并确知同一庙宇的变体。",
+    "suffix_normalization": {
+      "description": "后缀用字规范化：宫/廟/祠/殿/閣/壇/寺 等",
+      "equivalent_suffixes": {
+        "庙": ["廟"],
+        "宫": ["宮", "宫"],
+        "祠": ["祠"],
+        "殿": ["殿"],
+        "阁": ["閣"],
+        "坛": ["壇"],
+        "寺": ["寺"]
+      }
+    },
+    "line_break_variants": {
+      "description": "同一名称因换行符分割产生的变体",
+      "examples": [
+        ["天\n后宫", "天后宫"],
+        ["天\n后廟", "天后廟"],
+        ["天 妃\n宫", "天妃宫"],
+        ["天妃\n宫", "天妃宫"],
+        ["庙宇", "廟宇"],
+        ["神\n妃", "神妃"],
+        ["海\n神之廟", "海神之廟"],
+        ["厦門海口天后\n宮", "厦門海口天后宮"]
+      ]
+    },
+    "specific_temple_aliases": [
+      {
+        "canonical_name": "清口惠濟祠",
+        "aliases": [
+          "清口惠濟祠天后神廟",
+          "惠濟祠"
+        ],
+        "note": "清口惠济祠（含天后神龛的同一庙宇）"
+      },
+      {
+        "canonical_name": "大沽海神廟",
+        "aliases": ["大沽口海神廟"],
+        "note": "天津大沽口海神庙，同一庙宇的详略称呼"
+      },
+      {
+        "canonical_name": "陶莊引河龍神廟",
+        "aliases": ["陶莊引河\n龍神廟"],
+        "note": "同一名称换行变体"
+      },
+      {
+        "canonical_name": "天后、風神、海神祠宇",
+        "aliases": ["天\n后、風神、海神祠宇"],
+        "note": "同一名称换行变体"
+      },
+      {
+        "canonical_name": "清黄交匯處龍神廟",
+        "aliases": ["清黄交匯\n處龍神廟"],
+        "note": "同一名称换行变体"
+      },
+      {
+        "canonical_name": "惠濟祠",
+        "aliases": ["惠济祠"],
+        "note": "繁简变体"
+      }
+    ],
+    "ambiguous_matches": {
+      "description": "以下匹配为低置信-仅提示人工审核：同名不同庙（如天后宫=天后庙可能是不同地点的庙宇）",
+      "rules": [
+        "天后廟/天后宫/天后祠/天后行宫/天后殿宇/天后神祠/天后神廟 — 同名类型，需确认是否同一庙宇",
+        "天妃廟/天妃宫/天妃祠/天妃閣/天妃祠宇 — 同名类型，需确认是否同一庙宇",
+        "海神廟/海神之廟 — 同名类型"
+      ]
+    }
+  },
+
+  "location": {
+    "description": "地点别名规则。注意：不同层级（福建省 vs 福建泉州）是不同实体，不能合并。",
+    "known_aliases": [
+      {
+        "canonical_name": "福建",
+        "aliases": ["閩", "閩省", "閩疆", "福建省", "福建省城"],
+        "note": "福建省"
+      },
+      {
+        "canonical_name": "臺灣",
+        "aliases": ["台灣", "臺灣府", "台"],
+        "note": "台湾/台湾府"
+      },
+      {
+        "canonical_name": "廈門",
+        "aliases": ["厦門", "厦岛"],
+        "note": "厦门"
+      },
+      {
+        "canonical_name": "泉州",
+        "aliases": ["泉"],
+        "note": "泉州简称"
+      },
+      {
+        "canonical_name": "福州",
+        "aliases": ["榕"],
+        "note": "福州别称"
+      },
+      {
+        "canonical_name": "莆田",
+        "aliases": ["莆"],
+        "note": "莆田简称"
+      },
+      {
+        "canonical_name": "湄洲",
+        "aliases": ["湄"],
+        "note": "湄洲简称"
+      },
+      {
+        "canonical_name": "琉球",
+        "aliases": ["琉球國", "琉"],
+        "note": "琉球国"
+      },
+      {
+        "canonical_name": "浙江",
+        "aliases": ["浙"],
+        "note": "浙江省简称"
+      },
+      {
+        "canonical_name": "江蘇",
+        "aliases": ["江蘇省", "蘇省"],
+        "note": "江苏省"
+      },
+      {
+        "canonical_name": "江南",
+        "aliases": ["江左"],
+        "note": "江南/江左"
+      },
+      {
+        "canonical_name": "海寧",
+        "aliases": ["海寧縣", "寧邑"],
+        "note": "海宁县"
+      },
+      {
+        "canonical_name": "漳州",
+        "aliases": ["漳"],
+        "note": "漳州简称"
+      },
+      {
+        "canonical_name": "杭州",
+        "aliases": ["杭"],
+        "note": "杭州简称"
+      }
+    ],
+    "containment_rules": [
+      {
+        "description": "A名称包含B名称，且A为行政区划层级表达",
+        "examples": [
+          "福建泉州 包含 福建",
+          "江蘇上海縣 包含 江蘇",
+          "福建侯官 包含 福建"
+        ]
+      }
+    ]
+  }
+}
